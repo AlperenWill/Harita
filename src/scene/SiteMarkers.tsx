@@ -10,6 +10,9 @@ import { useRegionSites } from '../state/useRegionSites';
 import { PALETTE } from './theme';
 import { PLAYABLE_BY_ID } from '../data/playables';
 
+/** Haritadaki kırmızı oyun noktaları kapalı. Oyunlar bölge → il → oyun listesinden (Dock) açılır. Geri açmak için true yap. */
+const SHOW_MARKERS = false;
+
 interface Fan { a: number; n: number }
 
 const stemGeo = new THREE.CylinderGeometry(0.015, 0.015, 1, 5);
@@ -38,7 +41,7 @@ export function SiteMarkers() {
     }
     return out;
   }, [sites]);
-  if (!sites || level === 'country') return null;
+  if (!SHOW_MARKERS || !sites || level === 'country') return null;
   return (
     <group>
       {sites.map((s) => (
