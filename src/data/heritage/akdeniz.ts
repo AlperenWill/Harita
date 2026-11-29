@@ -157,5 +157,85 @@ const sites: HeritageSite[] = [
     summary: 'Güllük Dağı’nda yaklaşık 1.000 m yükseklikte kurulmuş Pisidya kenti; tiyatrosu dağların arasında bir balkon gibidir.',
     didYouKnow: 'Büyük İskender MÖ 333’te kenti kuşattı ancak alamadan ayrıldı.',
   },
+
+  // ---- Şehir Atlası zip'i (public/sehir-atlasi-*) için eklenen noktalar ----
+  {
+    id: 'kibyra', name: 'Kibyra Antik Kenti', province: 'Burdur', category: 'arkeoloji', period: 'antik',
+    coord: [29.4900, 37.1600], wiki: 'Kibyra',
+    summary: 'Gölhisar yakınındaki antik kent; yarış alanı (stadyum) ve Medusa tasviriyle anılır.',
+    didYouKnow: 'Kibyra’da hem bir yarış alanı (stadyum) hem de bir Medusa tasviri bulunur.',
+  },
+  {
+    id: 'kremna', name: 'Kremna Antik Kenti', province: 'Burdur', category: 'arkeoloji', period: 'antik',
+    coord: [30.6890, 37.4980], wiki: 'Kremna',
+    summary: 'Bucak’ın Çamlık köyü yakınında, yüksekte kurulmuş Pisidia kenti; yerleşim taş teraslarla yamaca oturur.',
+    didYouKnow: 'Kremna, adını “uçurum” anlamına gelen Yunanca sözcükten alır.',
+  },
+  {
+    id: 'pisidia-antiokheia', name: 'Pisidia Antiokheiası', province: 'Isparta', category: 'arkeoloji', period: 'antik',
+    coord: [31.1884, 38.3048], wiki: 'Pisidia Antiokheiası',
+    summary: 'Yalvaç’ın hemen kuzeydoğusundaki antik kent; su kemeri, sütunlu yol ve tapınak terasıyla bilinir.',
+    didYouKnow: 'Yeni Ahit’te Pavlus’un Antiokheia’ya geldiği anlatılır.',
+  },
+  {
+    id: 'egirdir-kalesi', name: 'Eğirdir Kalesi', province: 'Isparta', category: 'mimari', period: 'selcuklu',
+    coord: [30.8531, 37.8758], wiki: 'Eğirdir Kalesi',
+    summary: 'Eğirdir Gölü’nün içine uzanan yarımadada, kara ve suyla çevrili savunma yapısı.',
+    didYouKnow: 'Kale, gölün içine uzanan dar bir yarımadanın başında yer aldığı için hem karadan hem sudan korunurdu.',
+  },
+  {
+    id: 'cennet-cehennem', name: 'Cennet ve Cehennem Obrukları', province: 'Mersin', category: 'kultur-peyzaji', period: 'antik',
+    coord: [34.1056, 36.4525], wiki: 'Cennet ve Cehennem',
+    summary: 'Narlıkuyu yakınında kireçtaşı arazinin çökmesiyle oluşmuş iki büyük çöküntü (obruk).',
+    didYouKnow: 'Cennet Obruğu’nun dibine yüzlerce basamakla inilir.',
+  },
+  {
+    id: 'soli-pompeipolis', name: 'Soli Pompeipolis', province: 'Mersin', category: 'arkeoloji', period: 'antik',
+    coord: [34.5400, 36.7420], wiki: 'Soli Pompeiopolis',
+    summary: 'Mezitli kıyısında, sütunlu caddesi ve antik limanıyla bilinen liman kenti.',
+    didYouKnow: 'Kentin adı, Romalı komutan Pompeius’tan gelir.',
+  },
+  {
+    id: 'anavarza', name: 'Anavarza Antik Kenti', province: 'Adana', category: 'arkeoloji', period: 'antik',
+    coord: [35.8747, 37.2508], wiki: 'Anavarza',
+    summary: 'Kozan’da kayalık bir yükseltinin eteğinde, kent kapısı ve sur hattıyla tanınan Roma kenti. (Haritadaki işaret, kaba il sınırı verisine uymak için gerçek yerden yaklaşık 2 km kaydırılmıştır.)',
+    didYouKnow: 'Antik adı Anazarbos olan kent, bugün Dilekkaya köyünün doğusundadır.',
+  },
+  {
+    id: 'tepebag', name: 'Tepebağ Evleri', province: 'Adana', category: 'mimari', period: 'osmanli',
+    coord: [35.3272, 36.9881], wiki: 'Tepebağ',
+    summary: 'Adana’nın merkezinde, dar sokaklarda sıralanan geleneksel ev cepheleri.',
+    didYouKnow: 'Tepebağ, Seyhan Nehri kıyısında, kentin merkezindeki bir höyüğün çevresinde kurulmuştur.',
+  },
+  {
+    id: 'varda-koprusu', name: 'Varda Köprüsü', province: 'Adana', category: 'kopru', period: 'osmanli',
+    coord: [34.9768, 37.2430], wiki: 'Varda Köprüsü',
+    summary: 'Karaisalı’da Çakıt vadisinin iki yakasını birleştiren demiryolu köprüsü.',
+    didYouKnow: 'Köprü 1912’de tamamlanmıştır ve altındaki seyir yolundan izlenebilir.',
+  },
+  {
+    id: 'kahramanmaras-kalesi', name: 'Kahramanmaraş Kalesi', province: 'Kahramanmaraş', category: 'mimari', period: 'osmanli',
+    coord: [36.9258, 37.5864], wiki: 'Kahramanmaraş Kalesi',
+    summary: 'Kent merkezine bakan tepede, gözcülerin kenti denetlediği kale.',
+    didYouKnow: 'Kale tepesinden kentin büyük bölümü görülür; oyunda bir gözcünün görüş hattı çizilir.',
+  },
+  {
+    id: 'eshab-i-kehf', name: 'Eshab-ı Kehf Külliyesi', province: 'Kahramanmaraş', category: 'mimari', period: 'osmanli',
+    coord: [36.8553, 38.2485], wiki: 'Eshab-ı Kehf Külliyesi',
+    summary: 'Afşin’de, mağara çevresinde gelişen avlulu külliye.',
+    didYouKnow: 'Külliye, Yedi Uyurlar anlatısıyla ilişkilendirilen mağaranın çevresinde gelişmiştir.',
+  },
+  {
+    id: 'kastabala', name: 'Kastabala (Hierapolis)', province: 'Osmaniye', category: 'arkeoloji', period: 'antik',
+    coord: [36.1870, 37.1770], wiki: 'Kastabala',
+    summary: 'Sütunlu caddesi ve tiyatrosuyla bilinen antik kent.',
+    didYouKnow: 'Sütunlu caddeden tiyatroya uzanan yürüyüş, kentin gezilebilir ana ekseni gibidir.',
+  },
+  {
+    id: 'toprakkale', name: 'Toprakkale', province: 'Osmaniye', category: 'mimari', period: 'bizans',
+    coord: [36.1466, 37.0670], wiki: 'Toprakkale Kalesi',
+    summary: 'Koyu renkli taştan surlarıyla tepeyi çevreleyen kale.',
+    didYouKnow: 'Kalenin adı, bağlı olduğu Toprakkale ilçesine de ad vermiştir.',
+  },
 ];
 export default sites;
