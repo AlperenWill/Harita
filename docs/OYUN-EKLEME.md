@@ -25,6 +25,11 @@ Zip'teki her yer haritada **ayrı bir nokta** olur. Her biri oyunun o bölümün
 - Listede her yer için bir satır yazılır, `path` alanı aynı dosyayı farklı parametreyle açar.
 - Yer miras verisinde yoksa önce oraya eklenir: `src/data/heritage/<bölge>.ts`, `src/app/data/turkiye.json`, `src/data/districts.ts`.
 
+### Kamera ve fare (zip oyunları)
+- Fare imleci **kilitlenmez**: sol tuşu basılı tutup sürükleyince bakılır. İmleç kilidi yalnızca ayarda (`localStorage` `miras-oyun-ayarlari` › `pointerLock`) açıksa istenir.
+- Oyun sırayla kilitli bölümlerle ya da sıralı görevlerle ilerletilmez; bölümler baştan açık, görevler istenen sırayla yapılır.
+- Kamera kendiliğinden bir hedefe dönmez ve oyuncu sabit bir yola bağlanmaz.
+
 ### Haritaya dönüş düğmesi
 Zip'li oyunlara mutlaka "haritaya dön" seçeneği eklenir: `href="../harita"`. Sol üste ayrı düğme konmaz; seçenek oyunun menüsüne (≡ ya da duraklatma menüsü ve ana menü) eklenir.
 

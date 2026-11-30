@@ -820,7 +820,7 @@
       return saved.levels[index].tokens.length === maps[index].items.length;
     }
     function levelUnlocked(index) {
-      return maps.slice(0, index).every((_, previous) => levelDone(previous));
+      return true;   // Miras. Haritası: bölümler sırayla kilitli değil, hepsi açık
     }
     function updateQuest() {
       $('#level-name').textContent = map.name;
@@ -920,7 +920,9 @@
       toast(levelDone(index) ? 'Bölümü yeniden keşfedebilirsin.' : progress.guide ? map.objective : map.guide);
     }
     function lockPointer() {
-      if (canvas.requestPointerLock) canvas.requestPointerLock()?.catch(() => {});
+      // Miras. Haritası: imleç kilidi isteğe bağlı (Menü › Ayarlar › İmleç kilidi); varsayılan: basılı tutup sürükleyerek bak
+      const wants = (() => { try { return !!JSON.parse(localStorage.getItem('miras-oyun-ayarlari') || '{}').pointerLock; } catch { return false; } })();
+      if (wants && canvas.requestPointerLock) canvas.requestPointerLock()?.catch(() => {});
     }
     $('#home').addEventListener('click', () => openLevelSelect());
     $('#start').addEventListener('click', () => openLevelSelect());

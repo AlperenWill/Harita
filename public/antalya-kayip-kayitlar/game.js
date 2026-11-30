@@ -12,14 +12,14 @@
       start: "New expedition", resume: "Continue expedition", levels: "Level selection", settings: "Settings",
       back: "Back", menu: "Main menu", pause: "Expedition paused", quiz: "Field quiz", complete: "Complete chapter",
       finish: "All four discoveries are in your journal. You completed the Perge expedition.",
-      controls: "WASD to move · mouse to look · Shift to sprint · E to inspect · Esc to pause",
+      controls: "WASD to move · hold and drag the mouse to look · Shift to sprint · E to inspect · Esc to pause",
       mobile: "Left stick to move · drag on the right to look · hold Sprint to run",
       locked: "Stage 1 includes Perge. Side and Aspendos are planned for later stages.",
       language: "Language", graphics: "Graphics", sound: "Ambient sound", auto: "Adaptive",
       low: "Low", medium: "Medium", high: "High", on: "On", off: "Off",
       inspect: "Inspect", sprint: "Sprint", discoveries: "discoveries", recorded: "Recorded in your journal",
       journal: "Field journal", next: "Next question", retry: "Try again", return: "Return to exploration",
-      focus: "Click to capture the mouse. You can also drag to look.",
+      focus: "Hold the mouse button and drag to look.",
       quizReady: "All discoveries recorded. Open the field quiz.",
       wrong: "Read the field note below and try again.", correct: "Correct.",
       source: "Historical source", restart: "Replace your current expedition?", cancel: "Cancel",
@@ -33,14 +33,14 @@
       start: "Yeni keşif", resume: "Keşfe devam et", levels: "Bölüm seçimi", settings: "Ayarlar",
       back: "Geri", menu: "Ana menü", pause: "Keşif duraklatıldı", quiz: "Bilgi sınavı", complete: "Bölümü tamamla",
       finish: "Dört keşif de günlüğünde. Perge gezisini tamamladın.",
-      controls: "WASD ile yürü · fareyle bak · Shift ile koş · E ile incele · Esc ile duraklat",
+      controls: "WASD ile yürü · fareyi basılı tutup sürükleyerek bak · Shift ile koş · E ile incele · Esc ile duraklat",
       mobile: "Soldaki çubukla yürü · sağa dokunup sürükleyerek bak · Koş düğmesini basılı tut",
       locked: "İlk aşamada Perge oynanabilir. Side ve Aspendos sonraki aşamalar için planlandı.",
       language: "Dil", graphics: "Grafik", sound: "Ortam sesi", auto: "Uyarlanabilir",
       low: "Düşük", medium: "Orta", high: "Yüksek", on: "Açık", off: "Kapalı",
       inspect: "İncele", sprint: "Koş", discoveries: "keşif", recorded: "Günlüğüne kaydedildi",
       journal: "Keşif günlüğü", next: "Sonraki soru", retry: "Tekrar dene", return: "Keşfe dön",
-      focus: "Fareyi yakalamak için tıkla. Sürükleyerek de bakabilirsin.",
+      focus: "Fareyi basılı tutup sürükleyerek bak.",
       quizReady: "Tüm keşifler kaydedildi. Bilgi sınavını aç.",
       wrong: "Aşağıdaki notu oku ve tekrar dene.", correct: "Doğru.",
       source: "Tarihî kaynak", restart: "Mevcut keşif kaydının üzerine yazılsın mı?", cancel: "Vazgeç",
@@ -188,7 +188,7 @@
     campaign={version:2,chapter:0,unlocked:0,chapters:[]};
     if(record) campaign.chapters[0]={...record,legacy:record.found,found:[],observed:[],accepted:[],complete:false};
   }
-  campaign.unlocked=Math.max(0,Math.min(2,Number(campaign.unlocked)||0));
+  campaign.unlocked=2;   // Miras. Haritası: bölümler sırayla kilitli değil, hepsi baştan açık
   let chapterIndex=Math.max(0,Math.min(campaign.unlocked,Number(campaign.chapter)||0));
   let worldChapter=-1;
   let points=[];
@@ -674,8 +674,10 @@
       startMusic();
     }catch{/* Audio is optional when unavailable in the browser. */}
   }
+  // Miras. Haritası: imleç kilidi artık varsayılan değil (Menü › Ayarlar › İmleç kilidi ile açılır); fareyle basılı tutup sürükleyerek bakılır.
+  const wantsLock=()=>{try{return !!JSON.parse(localStorage.getItem("miras-oyun-ayarlari")||"{}").pointerLock}catch{return false}};
   function captureMouse(){
-    if(touch || state!=="playing")return;
+    if(touch || state!=="playing" || !wantsLock())return;
     try {const result=renderer.domElement.requestPointerLock?.();result?.catch(()=>{});}catch{}
   }
   function rotate(dx,dy){
@@ -1203,7 +1205,7 @@
   let musicGain;
   const tutorialSteps=[
     ["move","W A S D","Yürümeyi dene.","Soldaki çubuğu sürükleyerek yürü."],
-    ["look","↔","Fareyle etrafına bak.","Ekranın sağını sürükleyerek etrafına bak."],
+    ["look","↔","Fareyi basılı tutup sürükleyerek etrafına bak.","Ekranın sağını sürükleyerek etrafına bak."],
     ["interact","E","Altın hedef işaretine yaklaş. E ile araştır.","Altın hedefe yaklaş. ARAŞTIR düğmesine dokun."],
     ["evidence","◇","Görevi üstlen. İşaretli kanıt noktasını incele.","Görevi üstlen. İşaretli kanıt noktasını incele."],
     ["journal","J","Günlüğü J ile aç. Bulduğun kanıtları burada gör.","Günlük düğmesine dokun. Kanıtlarını burada gör."],
