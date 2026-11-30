@@ -8,7 +8,7 @@ export default function MapPage() {
     <div className="h-[calc(100dvh-3.5rem)] w-full bg-[#f7f5f1] lg:h-[100dvh]">
       <iframe
         src={`${import.meta.env.BASE_URL}3d/`}
-        title="Miras. Haritası"
+        title="Miras."
         className="block h-full w-full border-0"
         allow="fullscreen; autoplay"
         allowFullScreen
