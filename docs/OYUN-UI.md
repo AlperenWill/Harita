@@ -4,8 +4,16 @@ Bütün oyunlar aynı arayüzü kullanır: `src/app/games/shared/hud/Hud.tsx`. �
 
 Geçirilen oyunlar: Kapadokya, Ani, İshak Paşa, Akdamar, Troya, Efes, Pamukkale, Zil Kale, Ayasofya, Topkapı, Dolmabahçe, Nemrut, Hattuşa,
 Kapalıçarşı, Kız Kulesi, Galata, Yerebatan, Cumalıkızık, Bayburt Kalesi, Şeytan Kalesi, Munzur Vadisi, Yüzen Adalar, Sümela Manastırı, Trabzon Ayasofya, Sagalassos, Cacabey Medresesi, Mahmut Bey Camii, Sinop Tarihi Cezaevi, Zeugma Mozaik Müzesi, Kerkenes Dağı, Odunpazarı Evleri, Giresun Adası, Meydan Medresesi, Adada Antik Kenti, Gaziantep Kalesi, Kyzikos, SEKA Kâğıt Müzesi, Justinianus Köprüsü, Ertuğrul Gazi Türbesi, Selimiye Camii, Vize Ayasofyası, Rákóczi Müzesi, Yalova Atatürk Köşkü, Diyarbakır Surları, Mardin (Zinciriye), Hasankeyf, Tillo, Cizre Kırmızı Medrese, Oylum Höyük, Arslantepe, Ahlat, Çifte Minareli Medrese, Mama Hatun Kümbeti, Harput Kalesi, Malazgirt, Tuzluca Tuz Mağaraları, Amasya Kral Kaya Mezarları, Safranbolu, Tokat Yazmacılığı, Amasra Kalesi, Bandırma Vapuru, İşhan Manastırı, Yason Burnu Kilisesi, Santa Harabeleri, Mudurnu Çarşısı, Prusias ad Hypium, Tios, Anıtkabir (anıt sayfası). Bağımsız Şanlıurfa oyununa aynı görünümde ≡ menü
-`public/sanliurfa-oyun/index.html` sonunda eklendi. Konya ve Antalya oyunlarının kendi menüleri bu arayüzün örnek alındığı yapıdır.
+Zip oyunları (Konya, Antalya, Şanlıurfa, İzmir-Efes, Şehir Atlası, Saha Defteri) aşağıdaki "Zip ile gelen oyunlar" bölümündeki ortak kit ile bu arayüze geçirildi.
 Oyuna özel paneller (konuşma kutuları, defter, kroki, ışık paneli…) aynı açık temaya boyandı; oyuna özel düğmeler sağ üstte ≡'in soluna konur.
+
+## Zip ile gelen oyunlar: `public/miras-ui/`
+Zip'ten gelen bağımsız oyunlar (React dışında) aynı arayüzü saf CSS/JS sürümüyle kullanır: `public/miras-ui/miras-ui.css` ve `miras-ui.js` (`window.MirasUI`). Görünüm ve akış `Hud.tsx` ile aynıdır: sağ üstte yuvarlak ≡, üst ortada görev rozeti, ≡ menüsü (Devam et, Nasıl oynanır, Ayarlar, Baştan başla, Haritaya dön), alttan bilgi kartı, etkileşim istemi (E), kısa bildirim.
+- **Ayarlar ortaktır:** uygulamayla aynı `localStorage` anahtarı (`miras-oyun-ayarlari`): ses, ses seviyesi, bakış hassasiyeti, imleç kilidi. Bir oyunda değişen ayar öbürlerinde de geçerlidir.
+- Kullanan oyunlar: Konya, Antalya, Şanlıurfa, İzmir-Efes, Şehir Atlası (7 il), Saha Defteri (7 il).
+- Her oyunun kendi stil dosyasının sonunda "Miras. Haritası ortak arayüz kaplaması" bloğu vardır: oyunun kendi koyu/renkli panelleri, düğmeleri ve joystick'i açık temaya boyanır; oyunun kendi üst çubuğu (Duraklat, Menü, Ses, Harita düğmeleri, görev paneli) gizlenir ve yerini ortak ≡ ile görev rozeti alır.
+- Oyunun kendi kodu ile köprü: oyun kendi görev metnini DOM'a yazmaya devam eder; küçük bir `MutationObserver` bunu `MirasUI.objective()` ve `MirasUI.prompt()` çağrılarına çevirir. Duraklatma da oyunun kendi `pause()` işlevi yerine `MirasUI.menu.open()` çağırır.
+- Yeni bir zip oyunu eklerken: `index.html`'e `../miras-ui/miras-ui.css` ve `miras-ui.js` ekle, oyunun kendi üst çubuğunu gizle, duraklatmayı `MirasUI.menu`'ya bağla, görevi `MirasUI.objective()`'a ver. Örnekler: `public/saha-defteri-*/game.js` (en küçük), `public/konya-kayip-miras/game.js`.
 
 ## Yerleşim (önce telefon, dikey ekran)
 | Yer | Bileşen | Ne |

@@ -368,8 +368,7 @@ function journal(){
     show('SAHA NOTLARI',level.name,notes);button('Keşfe dön',play)
   }
 
-  function pause(){if(mode!=='play')return;show('KEŞFE ARA VERİLDİ',level.name,'<p>'+level.mission+'</p><p class="fine">'+(touch?'Sol çubukla yürü, sağ tarafta sürükleyerek bak.':'WASD ile yürü. Bakmak için fareyi sürükle veya yön tuşlarını kullan.')+'</p><label>Ortam sesi <input id="volume" type="range" min="0" max="100" value="'+volume+'"></label>');
-    $('volume').oninput=e=>{volume=+e.target.value;setAudio(volume>0)};button('Devam et',play);button('Keşif defteri',journal,true);button(night?'Gündüz ışığı':'Akşam ışığı',()=>{night=!night;play()},true);button('Şehir atlası',home,true);button('← Haritaya dön',()=>{location.href='../harita'},true)}   // Miras. Haritası: haritaya dönüş duraklatma menüsünde
+  // pause(): ortak ≡ menü (aşağıda, miras-ui bloğunda)
   $('menu').onclick=()=>mode==='play'?pause():null;
   let nextMusic=0,noteIndex=0;
   let ctx,master,wind,enabled=false,volume=45,nextCall=0,step=0;
@@ -394,7 +393,7 @@ function journal(){
   addEventListener('keydown',e=>{if(mode!=='play'){if(e.code==='Escape'&&!$('shade').hidden&&$('tag').textContent==='KEŞFE ARA VERİLDİ')play();return}if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.repeat)return;if(e.code==='KeyE')interact();if(e.code==='Space')jump();if(e.code==='Escape')pause()});
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();if(mode==='play')pause()});
   canvas.onpointerdown=e=>{if(mode!=='play')return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0};canvas.setPointerCapture(e.pointerId)};
-  canvas.onpointermove=e=>{if(!drag||e.pointerId!==drag.id||mode!=='play')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.dist+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.004;pitch=Math.max(-1.25,Math.min(1.25,pitch-dy*.004));drag.x=e.clientX;drag.y=e.clientY};
+  canvas.onpointermove=e=>{if(!drag||e.pointerId!==drag.id||mode!=='play')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.dist+=Math.abs(dx)+Math.abs(dy);const sk=MirasUI.settings.get().sensitivity;yaw-=dx*.004*sk;pitch=Math.max(-1.25,Math.min(1.25,pitch-dy*.004*sk));drag.x=e.clientX;drag.y=e.clientY};
   canvas.onpointerup=e=>{if(drag?.id===e.pointerId&&drag.dist<7)interact();drag=null};canvas.onpointercancel=()=>drag=null;
   const pad=$('pad');const movePad=e=>{const r=pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/35,y=(e.clientY-r.top-r.height/2)/35,l=Math.max(1,Math.hypot(x,y));stick.x=x/l;stick.y=y/l;pad.firstElementChild.style.transform='translate('+stick.x*25+'px,'+stick.y*25+'px)'};
   pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);movePad(e)};pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))movePad(e)};pad.onpointerup=pad.onpointercancel=()=>{stick.x=stick.y=0;pad.firstElementChild.style.transform=''};
@@ -406,6 +405,18 @@ function journal(){
     vertical-=dt*9.8;alt=Math.max(0,alt+vertical*dt);if(!alt)vertical=0;const speed=Math.hypot(velocity.x,velocity.z);step+=speed*dt;if(step>1.6&&!alt){step=0;chime(104,.07,.052,'triangle',44)}
     cam.position.set(pos.x,1.63+alt+.016*Math.sin(time*9)*Math.min(1,speed),pos.z);cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0);nearby()
   }
+  // ---- Miras. Haritası ortak arayüzü (public/miras-ui): ≡ menü, görev rozeti, etkileşim istemi, ortak ayarlar ----
+  MirasUI.init({accent:CITY.color});
+  let gestured=false;
+  function applySound(st){volume=Math.round(st.volume*56);if(gestured)setAudio(!st.muted&&volume>0)}
+  MirasUI.settings.on(applySound);
+  const firstGesture=()=>{gestured=true;applySound(MirasUI.settings.get())};addEventListener('pointerdown',firstGesture,{once:true});addEventListener('keydown',firstGesture,{once:true});
+  function enterPause(){keys.clear();stick.x=stick.y=0;$('pad').firstElementChild.style.transform='';velocity.x=velocity.z=0;mode='paused';document.body.classList.remove('playing');if(document.pointerLockElement)document.exitPointerLock();$('prompt').hidden=true}
+  MirasUI.menu.configure({help:[{icon:'walk',text:touch?'Sol çubukla yürü':'WASD ile yürü'},{icon:'mouse',text:touch?'Ekranı sürükle: bak':'Fareyi basılı tutup sürükle: bak'},{icon:'search',text:'Kehribar işarete yaklaş: E ile incele'},{icon:'map',text:'Alttaki ipucu en yakın işareti gösterir'}],onClose:()=>play(),onRestart:()=>start()});
+  function pause(){if(mode!=='play')return;enterPause();MirasUI.menu.configure({extra:[{label:'Keşif defteri',icon:'search',run:journal},{label:night?'Gündüz ışığı':'Akşam ışığı',icon:'settings',run:()=>{night=!night;play()}},{label:'Şehir atlası (bölümler)',icon:'map',run:home}]});MirasUI.menu.open()}
+  function syncUI(){const m=$('mission');MirasUI.objective(m.hidden?null:{label:$('location').textContent,sub:$('objective').textContent.replace(/\s*·\s*\d\/3$/,''),done:found.size,total:3});
+    const p=$('prompt');if(mode==='play'&&!p.hidden&&p.textContent)MirasUI.prompt(p.textContent.replace(/^E\s*·\s*/,''),interact);else MirasUI.prompt(null)}
+  for(const id of ['mission','prompt'])new MutationObserver(syncUI).observe($(id),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
   // Miras. Haritası: haritadaki her nokta kendi bölümünü doğrudan açar (?mekan=germanicia|kahramanmaras-kalesi|eshab-i-kehf).
   {const qi={"germanicia": 0, "kahramanmaras-kalesi": 1, "eshab-i-kehf": 2}[new URLSearchParams(location.search).get('mekan')];if(qi!==undefined){select(qi);start();}else select(0);}
   function loop(ms){requestAnimationFrame(loop);const dt=Math.min(.06,(ms-last)/1000||.016);last=ms;

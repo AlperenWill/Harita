@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#3E2723">
 <title>Efes'in Gezgini 3D — İzmir</title>
+<link rel="stylesheet" href="../miras-ui/miras-ui.css">
 <style>
   :root { --bej:#F5E6D3; --altin:#D4AF37; --kahve:#3E2723; --kahve2:#5D4037; --mermer:#FAF8F2; --yesil:#4E7D3A; --kirmizi:#B23A2E; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -88,6 +89,35 @@
     #questBox { max-width:220px; font-size:12px; }
     #joy { width:104px; height:104px; } #actBtn { width:64px; height:64px; }
   }
+  /* ===== Miras. Haritası ortak arayüz kaplaması (miras-ui): açık tema, ≡ menü, görev rozeti ===== */
+  :root { --mu-accent:#a8782a; color-scheme:light; }
+  html, body { background:#e9e5da; color:#1f1b17; font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif; }
+  .hud, #hint, #actBtn { display:none !important; }
+  .btn { background:var(--mu-accent); color:#fff; border:0; border-radius:12px; box-shadow:none; min-height:44px; font-weight:700; }
+  .btn:active { transform:scale(.98); box-shadow:none; }
+  .btn.ghost { background:transparent; color:#1f1b17; outline:1px solid rgba(0,0,0,.1); }
+  .modal { background:rgba(31,27,23,.3); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); align-items:flex-end; padding:0; }
+  .sheet { width:min(512px,100%); max-height:calc(100dvh - 72px); background:#f7f5f1; border:0; border-radius:24px 24px 0 0; box-shadow:0 18px 50px rgba(31,27,23,.25); outline:1px solid rgba(0,0,0,.05); padding:20px 20px max(20px,env(safe-area-inset-bottom)); }
+  @media (min-width:640px) { .modal { align-items:center; } .sheet { border-radius:24px; padding-bottom:24px; } }
+  .sheet h1 { font:800 26px/1.2 Inter,ui-sans-serif,system-ui,sans-serif; letter-spacing:-.01em; margin:0; }
+  .sheet h2 { font:700 20px/1.3 Inter,ui-sans-serif,system-ui,sans-serif; margin:0 0 6px; }
+  .sheet p { color:#4a433c; font-size:15px; line-height:1.6; }
+  .small { color:#857b70; }
+  .facts { background:rgba(0,0,0,.04); border-left:0; border-radius:12px; color:#4a433c; }
+  .item { background:rgba(0,0,0,.04); border:0; border-radius:12px; }
+  .item.empty { outline:1px dashed rgba(0,0,0,.2); }
+  #dialog { width:min(512px,100%); bottom:0; background:#f7f5f1; border:0; border-radius:24px 24px 0 0; box-shadow:0 18px 50px rgba(31,27,23,.25); outline:1px solid rgba(0,0,0,.05); padding:16px 16px max(16px,env(safe-area-inset-bottom)); }
+  .face { background:rgba(0,0,0,.05); border:0; border-radius:12px; }
+  .who strong { font-weight:700; }
+  .trust { background:rgba(31,27,23,.12); border:0; } .trust i { background:var(--mu-accent); }
+  #dText { color:#4a433c; font-size:15px; line-height:1.6; }
+  .choice { border:0; outline:1px solid rgba(0,0,0,.1); background:transparent; border-radius:12px; min-height:44px; color:#1f1b17; font-weight:600; }
+  .choice:hover { background:rgba(0,0,0,.03); }
+  .choice.ok { background:rgba(31,157,99,.12); outline-color:#1f9d63; } .choice.bad { background:rgba(209,67,67,.1); outline-color:#d14343; }
+  #toast { top:68px; background:rgba(247,245,241,.92); color:#1f1b17; border:0; border-radius:999px; box-shadow:0 6px 24px rgba(31,27,23,.14); outline:1px solid rgba(0,0,0,.05); font-weight:600; font-size:14px; }
+  #joy { background:rgba(247,245,241,.35); border:2px solid rgba(255,255,255,.85); box-shadow:0 6px 24px rgba(31,27,23,.14); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  #joy i { background:var(--mu-accent); border:0; box-shadow:0 4px 12px rgba(31,27,23,.3); }
+  #lockHint { color:#1f1b17; text-shadow:none; background:rgba(247,245,241,.85); border-radius:999px; padding:8px 16px; font-size:13px; }
 </style>
 </head>
 <body>
@@ -148,6 +178,7 @@
 <section class="modal hidden" id="errorModal"><div class="sheet"><h2>Oyun açılamadı</h2><p id="errorMsg"></p><div class="row"><button class="btn" onclick="location.reload()">Yeniden dene</button></div></div></section>
 <div id="toast" role="status"></div>
 
+<script src="../miras-ui/miras-ui.js"></script>
 <script>
 // Three.js r128'i CDN'den yükle (yedek adresle); yüklenince oyunu başlat.
 (() => {
@@ -255,7 +286,7 @@ function beep(freqs, dur = .09, type = 'triangle', vol = .06) {
     for (const f of freqs) {
       const o = actx.createOscillator(), g = actx.createGain();
       o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      g.gain.setValueAtTime(vol * (MirasUI.settings.get().volume / .8), t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
       o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .02); t += dur * .9;
     }
   } catch (e) {}
@@ -897,7 +928,7 @@ function movePlayer(dt) {
   return Math.min(len, 1);
 }
 function look(dx, dy, k) {
-  player.yaw -= dx * k; player.pitch = Math.max(-1.3, Math.min(1.2, player.pitch - dy * k));
+  const sk = MirasUI.settings.get().sensitivity; player.yaw -= dx * k * sk; player.pitch = Math.max(-1.3, Math.min(1.2, player.pitch - dy * k * sk));
 }
 
 /* Masaüstü: Pointer Lock ile fare bakışı */
@@ -1030,7 +1061,7 @@ function answer(n, r, i, b, all) {
    ========================================================= */
 const show = id => $(id).classList.remove('hidden');
 const hide = id => { $(id).classList.add('hidden'); updateHintVisibility(); };
-const uiBlocking = () => ['startModal', 'invModal', 'endModal', 'errorModal'].some(id => !$(id).classList.contains('hidden'));
+const uiBlocking = () => ['startModal', 'invModal', 'endModal', 'errorModal'].some(id => !$(id).classList.contains('hidden')) || (window.MirasUI && MirasUI.menu.isOpen());
 function updateHintVisibility() {
   const playing = !uiBlocking() && !dialog.npc;
   $('crosshair').classList.toggle('hidden', !playing || mobile);
@@ -1121,6 +1152,24 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 
 /* Başlat: kayıt varsa yükle */
 const hadSave = load();
+// ---- Miras. Haritası ortak arayüzü (public/miras-ui): ≡ menü, görev rozeti, etkileşim istemi, ortak ayarlar ----
+MirasUI.init({ accent: '#a8782a' });
+MirasUI.settings.on(st => { state.muted = st.muted; });
+MirasUI.menu.configure({
+  help: [{ icon: 'walk', text: 'WASD ya da sol joystick ile yürü' }, { icon: 'mouse', text: 'Fareyi basılı tutup sürükle ya da sağ tarafı sürükle: bak' }, { icon: 'search', text: 'Birinin yanında E ile konuş / etkileş' }],
+  extra: [{ label: 'Envanter', icon: 'search', run: () => $('invBtn').click() }],
+  onOpen: () => setTimeout(updateHintVisibility, 0), onClose: () => updateHintVisibility(),
+  onRestart: () => { resetGame(); toast('Yeni bir yolculuk başladı!'); },
+});
+MirasUI.topButton({ label: 'Envanter', aria: 'Envanter', run: () => $('invBtn').click() });
+addEventListener('keydown', e => { if (e.code === 'Escape' && !uiBlocking() && !dialog.npc) MirasUI.menu.open(); });
+function syncUI() {
+  MirasUI.objective({ label: $('questText').textContent, sub: 'Skor ' + $('score').textContent });
+  const hnt = $('hint');
+  if (!hnt.classList.contains('hidden') && hnt.textContent && !uiBlocking() && !dialog.npc) MirasUI.prompt(hnt.textContent.replace(/^E\s*[—-]\s*/, ''), () => { if (!dialog.npc && !uiBlocking()) tryInteract(); }); else MirasUI.prompt(null);
+}
+for (const id of ['questText', 'score', 'hint']) new MutationObserver(syncUI).observe($(id), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+syncUI();
 if (state.player && !collide(state.player.x, state.player.z)) { player.pos.x = state.player.x; player.pos.z = state.player.z; player.yaw = state.player.yaw; }
 npcs.forEach(n => (n.s = state.npc[n.id]));
 if (!hadSave) $('newGameBtn').classList.add('hidden');
@@ -1130,13 +1179,5 @@ window.__efes = { state, player, npcs, tryInteract, openDialog, collide, rendere
 requestAnimationFrame(frame);
 };
 </script>
-<!-- Miras. Haritası: haritaya dönüş düğmesi (uygulamanın diğer oyunlarıyla aynı yer: sol üst) -->
-<a href="../harita" id="miras-back" aria-label="Haritaya dön" title="Haritaya dön">←<span>Harita</span></a>
-<style>
-  #miras-back{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));height:44px;min-width:44px;padding:0 14px 0 12px;display:flex;align-items:center;gap:6px;border-radius:22px;background:rgba(31,27,23,.82);color:#fff;font:700 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
-  #miras-back span{font-size:13px}
-  @media (max-width:520px){#miras-back span{display:none}#miras-back{padding:0;justify-content:center}}
-  .hud{padding-left:calc(max(10px,env(safe-area-inset-left)) + 112px)!important}@media (max-width:520px){.hud{padding-left:62px!important}}
-</style>
 </body>
 </html>

@@ -638,8 +638,7 @@
     };
     select("language",[["en","English"],["tr","Türkçe"]],value=>{prefs.language=value;document.documentElement.lang=value;settings(back);});
     select("graphics",["auto","low","medium","high"].map(x=>[x,t(x)]),value=>{prefs.graphics=value;applyQuality();});
-    select("sound",[["true",t("on")],["false",t("off")]],value=>{prefs.sound=value==="true";});
-    for(const [key,title] of [["musicVolume","Müzik ses seviyesi"],["effectsVolume","Ortam / efekt ses seviyesi"]]){
+        for(const [key,title] of [["musicVolume","Müzik ses seviyesi"]]){
       const row=document.createElement("label");row.className="setting";row.textContent=title;
       const slider=document.createElement("input");slider.type="range";slider.min=0;slider.max=1;slider.step=.05;slider.value=prefs[key]??(key==="musicVolume"?0:.5);
       slider.oninput=()=>{prefs[key]=Number(slider.value);write("settings",prefs);};row.append(slider);$("body").append(row);
@@ -647,15 +646,7 @@
     button("Öğreticiyi tekrar başlat",()=>{tutorial={};write("tutorial",tutorial);play();});
     button(t("back"),back);
   }
-  function pause() {
-    if(state!=="playing") return;
-    save(); show("paused",t("pause"));
-    button(t("resume"),play,true);
-    button(t("journal"),journal);
-    button(t("settings"),()=>settings(()=>{state="playing";pause();}));
-    button(t("menu"),menu);
-    button("← Haritaya dön",()=>{save();location.href="../harita";});   // Miras. Haritası: haritaya dönüş duraklatma menüsünde (sol üstte ayrı düğme yok)
-  }
+  // pause(): ortak ≡ menü (aşağıda, miras-ui bloğunda)
   function startAudio(){
     if(!prefs.sound) return;
     try{
@@ -682,7 +673,7 @@
   }
   function rotate(dx,dy){
     if(Math.abs(dx)+Math.abs(dy)>3)teach("look");
-    player.yaw-=dx*.0026; player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch-dy*.0026));
+    const sk=MirasUI.settings.get().sensitivity;player.yaw-=dx*.0026*sk; player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch-dy*.0026*sk));
   }
   function input(){
     document.body.classList.toggle("touch",touch);
@@ -1265,6 +1256,22 @@
     musicGain.gain.setTargetAtTime((prefs.musicVolume??0)*.014,audio.currentTime,.8);
   }
 
+  // ---- Miras. Haritası ortak arayüzü (public/miras-ui): ≡ menü, görev rozeti, etkileşim istemi, ortak ayarlar ----
+  MirasUI.init({accent:'#2f6f80'});
+  MirasUI.settings.on(st=>{prefs.sound=!st.muted;prefs.effectsVolume=Math.round(st.volume*625)/1000;write("settings",prefs);if(audio&&audioGain&&state==="playing")audioGain.gain.setTargetAtTime(prefs.sound?.13*prefs.effectsVolume:0,audio.currentTime,.1);});
+  MirasUI.menu.configure({help:[{icon:'walk',text:touch?'Sol çubukla yürü':'WASD ile yürü · Shift: koş'},{icon:'mouse',text:touch?'Ekranın sağını sürükle: bak':'Fareyi basılı tutup sürükle: bak'},{icon:'search',text:'Altın işarete yaklaş: E ile araştır'},{icon:'help',text:'J: günlük'}],onClose:()=>play()});
+  function pause(){
+    if(state!=="playing")return;
+    save();clearInput();state="paused";if(document.pointerLockElement)document.exitPointerLock();
+    if(audioGain)audioGain.gain.setTargetAtTime(0,audio.currentTime,.2);if(musicGain)musicGain.gain.setTargetAtTime(0,audio.currentTime,.2);
+    MirasUI.menu.configure({extra:[{label:t("journal"),icon:'search',run:journal},{label:'Grafik ve müzik ayarları',icon:'settings',run:()=>settings(()=>{state="playing";pause();})},{label:t("menu"),icon:'map',run:menu}]});
+    MirasUI.menu.open();
+  }
+  function syncUI(){const hud=$("hud");
+    if(hud.hidden||state!=="playing")MirasUI.objective(null);
+    else{const seg=[...$("segments").children];MirasUI.objective({label:$("objective").textContent,sub:$("progress").textContent,done:seg.length?seg.filter(s=>s.classList.contains("found")).length:undefined,total:seg.length||undefined})}
+    const pr=$("prompt");if(state==="playing"&&!pr.hidden&&pr.textContent)MirasUI.prompt(pr.textContent.replace(/^E\s*·\s*/,"").trim(),interact);else MirasUI.prompt(null)}
+  new MutationObserver(syncUI).observe($("hud"),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
   async function boot(){
     try{
       // yerel kopya önce (internet gerekmez), olmazsa CDN
