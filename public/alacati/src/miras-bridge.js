@@ -1,6 +1,6 @@
 /* Miras. Haritası ortak arayüzü (public/miras-ui) ile oyunun arasındaki köprü. */
 const MU=window.MirasUI;
-if(MU){
+if(MU)setTimeout(()=>{
   const $=s=>document.querySelector(s);
   MU.init({accent:'#1d7f86',home:'../harita'});
   const skin=()=>{for(const s of ['#inspection','#adventure-panel','.map-panel'])$(s)?.classList.add('mu-pnl');$('#joystick')?.classList.add('mu-joy');$('#knob')?.classList.add('mu-knob');};
@@ -30,4 +30,4 @@ if(MU){
   setInterval(()=>{screen();hud();skin();},300);
   const h=()=>$('#control-hint');let ht='';setInterval(()=>{const t=h()?.textContent;if(t&&t!==ht)MU.toast(t,'',3500);ht=t||'';},400);
   setTimeout(screen,0);
-}
+},0);
