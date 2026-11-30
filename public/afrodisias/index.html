@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<link rel="stylesheet" href="../miras-ui/miras-ui.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20241e">
+<title>Afrodisias · Antik Kenti Keşfet</title>
+  <script type="module" crossorigin src="./assets/index-Dq1k4-UQ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CM-EgRdO.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DaQZ8zd5.css">
+<script src="../miras-ui/miras-ui.js"></script>
+</head>
+<body>
+<canvas id="world" aria-label="Afrodisias üç boyutlu keşif alanı"></canvas>
+<header class="hud">
+  <div class="identity"><span>AFRODİSİAS</span><small id="location">Tetrapylon yaklaşımı</small></div>
+  <div class="actions"><button id="map" title="Harita (M)">Harita <kbd>M</kbd></button><button id="journal" title="Defter (J)">Defter <kbd>J</kbd></button><button id="pause" aria-label="Duraklat">Ⅱ</button></div>
+</header>
+<div id="joystick" aria-label="Hareket alanı"><div id="stick"></div></div>
+<div id="look" aria-label="Kamerayı döndürme alanı"></div>
+<div id="touch-buttons"><button id="run" aria-pressed="false">Koş</button><button id="interact" disabled>İncele</button></div>
+<div id="reticle" aria-hidden="true"></div>
+<div id="hint" hidden></div>
+<div id="tracking" hidden></div>
+<div id="notice" role="status" hidden></div>
+<footer class="hud-footer"><span>AFRODİSİAS / KEŞİF</span><span class="key-help">WASD · Hareket &nbsp; SHIFT · Koş &nbsp; ESC · Duraklat</span></footer>
+<div id="overlay">
+  <section id="landing" class="panel">
+    <div class="overline"><i></i> KARİA <b></b> ANTİK KENT</div>
+    <h1>Afrodisias</h1>
+    <p class="lead">Tetrapylon’dan başlayarak mermer kenti keşfet. Dilersen yakındaki rehber Deniz’le konuş ya da doğrudan yola çık.</p>
+    <button id="start" class="primary" disabled>Sahne hazırlanıyor…</button>
+    <div class="landing-actions"><button id="load" hidden>Kayda devam et</button><button id="setup">Ayarlar ve kontroller</button></div>
+    <div class="landing-footer">Arkeolojik kaynaklara dayalı yorumlu keşif <span>06 / 06</span></div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section id="paused" class="panel" hidden>
+    <div class="overline">AFRODİSİAS</div>
+    <h2>Keşif duraklatıldı</h2>
+    <p class="key-help">WASD veya ok tuşlarıyla ilerle, fareyle bak, Shift ile koş. Tarayıcı fare kilidini engellerse bakmak için sahneyi sürükle. E ile incele.</p>
+    <p class="touch-help">Sol çubukla ilerle. Çevrene bakmak için ekranın sağ tarafını sürükle.</p>
+    <label for="quality">Görsel kalite</label>
+    <select id="quality"><option value="low">Düşük</option><option value="medium">Orta</option><option value="high">Yüksek</option></select>
+    <label class="touch-option"><input type="checkbox" id="touch-mode"> Dokunmatik kontroller</label>
+    <label class="touch-option" for="look-speed">Bakış hassasiyeti</label>
+    <input id="look-speed" type="range" min=".45" max="1.65" step=".05" value="1">
+    <div class="options-grid">
+      <label>Işık <select id="time-light"><option value="morning">Sabah</option><option value="day">Gündüz</option><option value="afternoon">Öğleden sonra</option><option value="sunset">Gün batımı</option><option value="night">Gece</option></select></label>
+      <label>Ana ses<input id="master" type="range" min="0" max="1" step=".01"></label>
+      <label>Ortam sesi<input id="ambient" type="range" min="0" max="1" step=".01"></label>
+      <label><input id="muted" type="checkbox"> Sesi kapat</label>
+      <label><input id="reduce-motion" type="checkbox"> Hareketi azalt</label>
+    </div>
+    <button id="resume" class="primary">Keşfe dön</button>
+  </section>
+  <section id="notebook" class="panel" hidden>
+    <div class="panel-heading"><h2>Keşif defteri</h2><button id="close-journal" aria-label="Defteri kapat">×</button></div>
+    <div class="journal-tabs"><button id="show-missions">Görevler</button><button id="show-entries">İncelenenler</button></div>
+    <div id="journal-content"></div>
+  </section>
+  <section id="atlas" class="panel" hidden>
+    <div class="panel-heading"><div><div class="overline">YERLEŞİM PLANI</div><h2>Kentin haritası</h2></div><button id="close-map" aria-label="Haritayı kapat">×</button></div>
+    <canvas id="plan" width="540" height="600" aria-label="Kuzey yönü ve oyuncu konumu bulunan kent planı"></canvas>
+    <div id="legend"></div>
+    <p class="caption">Baklava biçimi takip edilen hedefi, küçük daireler incelenen noktaları gösterir. Palmiye Bahçesi’ndeki ince çerçeve havuz izidir.</p>
+  </section>
+  <section id="card" class="panel" hidden>
+    <div class="panel-heading"><div><div class="overline" id="card-kind"></div><h2 id="card-title"></h2></div><button id="close-card" aria-label="Bilgi kartını kapat">×</button></div>
+    <p id="card-text"></p><p id="card-note" class="caption"></p>
+    <a id="card-source" target="_blank" rel="noopener noreferrer">Kazı projesi kaydı</a>
+    <div id="dialog-options"></div>
+    <button id="continue" class="primary">Keşfe dön</button>
+  </section>
+</div>
+</body>
+</html>
+
+
+

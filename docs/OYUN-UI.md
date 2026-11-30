@@ -75,3 +75,6 @@ Oyunda kullanımı: `const G = useSettings()`; kademe `initialTier(G)`, otomatik
 - Kök düzeltme `src/app/games/shared/safeBump.ts`: gölgelendirici parçasını, türev ya da sonuç sıfıra yakınsa yüzey normaline dönecek biçimde değiştirir. `scenery.tsx` ve `Polish.tsx` bu modülü yükler; kabartma kullanan her oyun bu ikisinden birini içe aktarır. Test: `tests/safeBump.test.ts`.
 - three sürümü yükseltilirse test, özgün parçanın beklenen imzayı taşıyıp taşımadığını denetler; taşımıyorsa yama uygulanmaz ve test kırılır.
 - Hata swiftshader (başsız Chromium) ile yakalandı; gerçek ekran kartlarında görülüp görülmediği doğrulanmadı.
+
+### Ege zip oyunları
+`afrodisias`, `didyma`, `kusadasi`, `bergama`, `smyrna`, `alacati`, `aigai`, `bodrum`, `myndos`, `usak-ataturk-evi` ve `germiyan-sokagi` ortak `miras-ui` ile çalışır. Ayrıntı: `docs/EGE-ZIP-OYUNLARI.md`.

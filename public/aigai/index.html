@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#26291f">
+  <meta name="description" content="Manisa Aigai’sinin taş yollarında birinci şahıs keşif.">
+  <title>Aigai — Taşların Arasında</title>
+  <link rel="stylesheet" href="../miras-ui/miras-ui.css">
+  <script src="../miras-ui/miras-ui.js"></script>
+  <script>
+    window.addEventListener('error', event => {
+      if (event.target.tagName !== 'SCRIPT' || event.target.type !== 'module') return;
+      const message = document.getElementById('fatal');
+      if (!message) return;
+      message.hidden = false;
+      message.textContent = 'Oyun dosyası yüklenemedi. Sayfayı yerel sunucu üzerinden açıp yenileyin.';
+    }, true);
+  </script>
+  <script type="module" crossorigin src="./assets/index-BvKnJxoi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxUK2dff.css">
+</head>
+<body>
+  <canvas id="world" tabindex="-1" aria-label="Aigai üç boyutlu keşif alanı"></canvas>
+  <div id="film"></div>
+  <div id="hud" hidden>
+    <header class="game-head">
+      <div class="identity"><span class="emblem">Α</span><div><strong>AİGAİ</strong><small id="zone">Yunt Dağı</small></div></div>
+      <div class="compass"><span id="heading">G</span><div></div></div>
+      <nav aria-label="Keşif araçları">
+        <button id="map" title="Harita (M)" aria-label="Harita"><span aria-hidden="true">⌖</span><span>Harita</span></button>
+        <button id="journal" title="Defter (J)" aria-label="Keşif defteri"><span aria-hidden="true">▤</span><span>Defter</span></button>
+        <button id="pause" title="Duraklat (Esc)" aria-label="Duraklat"><span aria-hidden="true">Ⅱ</span></button>
+      </nav>
+    </header>
+    <div id="objective" hidden></div>
+    <div id="reticle"></div>
+    <div id="hint" aria-live="polite" hidden></div>
+    <div id="desktopTip"><kbd>W A S D</kbd> Yürü <kbd>SHIFT</kbd> Koş <kbd>E</kbd> İncele</div>
+    <div id="touch">
+      <div id="stick" aria-label="Hareket joystick’i"><div id="knob"></div></div>
+      <div class="touch-actions"><button id="run" aria-pressed="false">Koş</button><button id="use">İncele</button></div>
+    </div>
+  </div>
+  <main id="intro">
+    <div class="intro-bar"><span class="emblem">Α</span><span>MANİSA <i></i> KÖSELER</span></div>
+    <section class="hero">
+      <div class="eyebrow"><i></i> YUNT DAĞI · AİOLİS</div>
+      <h1>Aigai<span>Taşların Arasında</span></h1>
+      <p>Taş yolları izle. Yamaçlara kurulmuş bir kentin meydanlarını, kalıntılarını ve manzarasını keşfet.</p>
+      <div class="hero-actions"><button class="primary" id="start" disabled>Keşfe Başla</button><button id="continue" hidden>Devam Et</button></div>
+      <div class="intro-links"><button id="settings">Ayarlar</button><button id="controls">Kontroller</button></div>
+    </section>
+    <footer>Manisa Aigai’sinin belgelenmiş kalıntıları temel alındı. Ziyaret yolları ve bağlantı mesafeleri oyun için düzenlendi.</footer>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header><h2 id="panel-title"></h2><button id="close" aria-label="Kapat">×</button></header>
+    <div id="panel-body"></div>
+  </dialog>
+  <div id="photo" hidden><button id="capture">Fotoğrafı indir</button><button id="return">Oyuna dön</button></div>
+  <p id="notice" role="status" hidden></p>
+  <div id="fatal" role="alert" hidden></div>
+</body>
+</html>
+

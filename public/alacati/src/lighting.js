@@ -1,0 +1,7 @@
+import * as T from 'three';
+import {CONFIG} from './config.js';
+export function lighting(scene,renderer){scene.background=new T.Color('#cfdfdf');scene.fog=new T.Fog('#dbddcd',140,650);scene.add(new T.HemisphereLight(0xd8eaff,0xa08c68,1.5));const sun=new T.DirectionalLight(0xffd49b,3.15);sun.position.set(...CONFIG.sun);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-37,right:37,top:37,bottom:-37,near:.5,far:170});sun.shadow.normalBias=.025;sun.shadow.bias=-.00012;sun.shadow.radius=3;scene.add(sun,sun.target);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ // Local procedural sky supplies restrained glass/metal reflections, without external HDR files.
+ const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d'),gradient=g.createLinearGradient(0,0,0,256);gradient.addColorStop(0,'#7da6b9');gradient.addColorStop(.48,'#f9e7c8');gradient.addColorStop(.57,'#b4a789');gradient.addColorStop(1,'#706b53');g.fillStyle=gradient;g.fillRect(0,0,512,256);g.fillStyle='#ffe6ae';g.beginPath();g.arc(170,111,13,0,7);g.fill();const sky=new T.CanvasTexture(c);sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;scene.environment=sky;scene.environmentIntensity=.25;
+ return {sun,update(position){sun.position.set(position.x+CONFIG.sun[0],CONFIG.sun[1]+(position.y||0),position.z+CONFIG.sun[2]);sun.target.position.set(position.x,0,position.z);}};}
+

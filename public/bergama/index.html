@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bergama – Zamanın İzinde</title>
+  <link rel="stylesheet" href="../miras-ui/miras-ui.css">
+  <script src="../miras-ui/miras-ui.js"></script>
+  <script type="module" crossorigin src="./assets/index-DXWuXykP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJvKZMoF.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="Birinci şahıs keşif alanı"></canvas>
+  <div class="hud">
+    <header>
+      <small>BERGAMA / ZAMANIN İZİNDE</small>
+      <h1 id="region-name">Bergama Akropolü</h1>
+      <p id="region-description">Kale Tepesi ve Bakırçay Ovası</p>
+    </header>
+    <div class="hud-status">
+      <output id="place" aria-live="polite" hidden></output>
+      <aside id="quests" aria-label="Aktif görevler" aria-live="polite" hidden></aside>
+    </div>
+  </div>
+  <div class="reticle" aria-hidden="true"></div>
+  <p id="quest-notice" role="status"></p>
+  <button id="talk" hidden></button>
+  <button id="region-exit" hidden></button>
+  <button id="inspect" hidden>Yapıyı incele <span aria-hidden="true">· F</span></button>
+  <aside id="structure-card" aria-labelledby="structure-title" hidden>
+    <div class="card-heading"><h2 id="structure-title"></h2><button id="close-structure">Kapat</button></div>
+    <p id="structure-fact"></p>
+    <p><strong>Bir bak</strong> <span id="structure-observe"></span></p>
+    <p><strong>Sonraki durak</strong> <span id="structure-hint"></span></p>
+    <div class="structure-quiz" role="group" aria-labelledby="structure-question">
+      <strong id="structure-question"></strong>
+      <div id="structure-choices"></div>
+      <p id="structure-feedback" role="status"></p>
+    </div>
+    <button id="reenact" hidden>Canlandırmayı başlat</button>
+    <p id="reenact-caption" role="status"></p>
+    <a id="structure-source" target="_blank" rel="noopener">Tarih kaynağı</a>
+  </aside>
+  <details id="sound-settings">
+    <summary>Ses</summary>
+    <div>
+      <button id="sound-toggle" aria-pressed="false">Sesi aç</button>
+      <label>Genel ses <input type="range" id="volume-master" min="0" max="100" value="35"></label>
+      <label>Ortam ve adımlar <input type="range" id="volume-ambient" min="0" max="100" value="55"></label>
+      <label>Müzik <input type="range" id="volume-music" min="0" max="100" value="25"></label>
+      <p id="sound-status" role="status"></p>
+    </div>
+  </details>
+  <dialog id="conversation" aria-labelledby="speaker" aria-describedby="speech">
+    <h2 id="speaker"></h2>
+    <p id="speech" aria-live="polite"></p>
+    <div id="answers"></div>
+    <form method="dialog"><button autofocus>Gezmeye devam et</button></form>
+  </dialog>
+  <footer>
+    <span class="desktop">WASD ile yürü · Fareyle bakmak için alana tıkla veya sürükle</span>
+    <span class="touch">Oklarla yürü · Ekranı sürükleyerek bak</span>
+    <button id="reset">Başlangıca dön</button>
+  </footer>
+  <nav class="pad" aria-label="Yürüme kontrolleri">
+    <button data-key="KeyW" aria-label="İleri">↑</button>
+    <button data-key="KeyA" aria-label="Sol">←</button>
+    <button data-key="KeyS" aria-label="Geri">↓</button>
+    <button data-key="KeyD" aria-label="Sağ">→</button>
+  </nav>
+  <p id="error" role="alert" hidden></p>
+</body>
+</html>

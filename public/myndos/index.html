@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"><link rel="icon" href="data:,"><link rel="stylesheet" href="../miras-ui/miras-ui.css"><script src="../miras-ui/miras-ui.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Myndos — Antik Liman Kentinde Yaşam</title>  <script type="module" crossorigin src="./assets/index-TYKRtsef.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-YLRiTz6c.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-Cvo0d84Q.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Dxi-cvI3.css">
+</head>
+<body>
+<canvas id="world" aria-label="Myndos üç boyutlu dünya"></canvas>
+<div id="veil"></div>
+<main id="intro" class="panel">
+  <span class="eyebrow">KARYA · YAKLAŞIK MÖ 340–330</span>
+  <h1>Myndos<span>Antik Liman Kentinde Yaşam</span></h1>
+  <p>Bu dünya, Myndos’un MÖ 4. yüzyıldaki olası görünümünü arkeolojik bulgular ve dönem araştırmaları ışığında canlandırır. Bazı yapı ve yaşam ayrıntıları yorumlanarak tamamlandı.</p>
+  <div class="actions"><button id="start" class="primary" disabled>Keşfe başla <span aria-hidden="true">↗</span></button><button id="continueGame" hidden>Kayda devam et</button><button data-settings>Ayarlar</button></div>
+  <p id="help" class="hint" role="status">Dünya hazırlanıyor…</p>
+  <p id="error" role="alert" hidden></p>
+</main>
+<div id="hud" hidden>
+  <div class="location"><span class="eyebrow">MYNDOS</span><strong id="place"></strong></div>
+  <div class="tools"><button id="mapButton" aria-label="Harita" title="Harita (M)">Harita</button><button id="journalButton" title="Defter (B)">Defter</button><button id="pause" title="Menü (Esc)">Menü</button></div>
+  <span class="aim" aria-hidden="true"></span><div id="prompt" hidden></div><div id="directionHint" hidden><span aria-hidden="true" id="directionArrow">↑</span><span id="directionText"></span></div><div id="carrying" hidden>Taşınıyor · Amfora</div>
+  <div id="touch" hidden><div id="look" aria-label="Bakış alanı"></div><div id="stick" aria-label="Hareket çubuğu"><i></i></div><button id="run" aria-pressed="false">Koş</button><button id="use" aria-label="İncele veya konuş">E</button></div>
+</div>
+<section id="menu" class="panel overlay" hidden><span class="eyebrow">MYNDOS</span><h2>Keşif duraklatıldı</h2><div class="actions"><button id="resume" class="primary">Devam et</button><button data-settings>Ayarlar</button></div><div class="actions"><button id="checkpoint">Konumu kaydet</button><button id="restore">Kayda dön</button></div><div class="actions"><button id="menuJournal">Keşif defteri</button><button id="menuHelp">Kontroller</button><button id="home">Ana menü</button></div><p id="saveStatus" role="status"></p></section>
+<section id="settings" class="panel overlay" hidden><h2>Ayarlar</h2><label>Kamera hassasiyeti <input id="sensitivity" type="range" min="0.4" max="2" step="0.1"></label><label>Grafik seviyesi <select id="quality"><option value="low">Düşük</option><option value="medium">Orta</option><option value="high">Yüksek</option></select></label><label><input id="debug" type="checkbox"> Geliştirici görünümü</label><label>Ana ses <input id="volume" type="range" min="0" max="1" step="0.05"></label><label>Ortam sesi <input id="ambientVolume" type="range" min="0" max="1" step="0.05"></label><label>Atmosfer <select id="timeOfDay"><option value="day">Gündüz</option><option value="night">Gece</option></select></label><label><input id="reduceMotion" type="checkbox"> Kamera sallantısını azalt</label><label><input id="mute" type="checkbox"> Sesi kapat</label><button id="settingsBack" class="primary">Geri</button></section>
+<section id="map" class="panel overlay" hidden><h2>Yerleşim planı</h2><canvas id="plan" width="693" height="505" aria-label="Yerleşim ve yürüyüş yolları haritası"></canvas><div id="legend"></div><button class="primary" id="mapBack">Keşfe dön</button></section>
+<section id="inspect" class="panel overlay" hidden><span id="evidence" class="eyebrow"></span><h2 id="itemName"></h2><p id="itemText"></p><a id="itemSource" target="_blank" rel="noopener">Araştırma kaynağı ↗</a><div id="itemAction" class="actions"></div><p id="itemFeedback" role="status"></p><button class="primary" id="inspectBack">Keşfe dön</button></section>
+<section id="dialogue" class="panel overlay" hidden><span class="eyebrow">KONUŞMA</span><h2 id="speaker"></h2><p id="dialogueReply" aria-live="polite"></p><div id="dialogueChoices"></div><button class="primary" id="dialogueBack">Keşfe dön</button></section>
+<section id="journal" class="panel overlay" hidden><h2>Keşif defteri</h2><div class="actions"><button id="showNotes">Notlar</button><button id="showQuests">Görevler</button></div><div id="journalBody"></div><button class="primary" id="journalBack">Keşfe dön</button></section>
+<section id="confirmStart" class="panel overlay" hidden><h2>Yeni keşif</h2><p>Kaydedilmiş konum ve görev ilerlemesi silinecek.</p><div class="actions"><button class="primary" id="replaceGame">Yeni keşfi başlat</button><button id="cancelNew">Vazgeç</button></div></section>
+<section id="controls" class="panel overlay" hidden><h2>Kontroller</h2><p id="controlsText"></p><button class="primary" id="controlsBack">Menüye dön</button></section>
+<div id="toast" role="status" hidden></div>
+<div id="diagnostics" hidden></div><div id="labels"></div>
+</body></html>
+
+
+
+
