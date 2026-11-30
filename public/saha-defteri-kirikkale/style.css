@@ -3,3 +3,28 @@
 body.captured header div{visibility:hidden}body.captured header:after{content:'J · Defter     Esc · Menü';color:white;font-weight:600;text-shadow:0 1px 4px #000}#reticle{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:31vw;height:27vh;border:2px dashed #fffc;border-radius:8px;pointer-events:none}#reticle.ready{border:3px solid #a6ecc3}
 .meter{height:40px;margin:18px 0;background:#354649;position:relative;border-radius:8px;overflow:hidden}.meter span{position:absolute;top:0;bottom:0;width:26%;background:#a57b39}.meter i{position:absolute;top:1px;bottom:1px;border-left:4px solid white}
 .tray,.tiles{display:flex;align-items:center;gap:4px;margin:18px 0}.tray span{flex:1;padding:10px 3px;background:#334744;text-align:center;border-radius:5px}.tiles{gap:0;position:relative}.tiles:before,.tiles:after{content:'';width:8px;height:8px;background:#efc579;border-radius:100%}.tiles button{width:32%;padding:0;aspect-ratio:1;overflow:hidden;background:#524e41}.tiles svg{display:block;width:100%!important;height:auto!important;transition:transform .15s}
+
+/* ===== Miras. Haritası ortak arayüz kaplaması (miras-ui): açık tema, ≡ menü, görev rozeti ===== */
+:root{--mu-accent:#b8742e;color-scheme:light}
+body{background:#e9e5da;color:#1f1b17;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,#hud,#use{display:none!important}
+button{font-family:inherit}
+#overlay{background:rgba(31,27,23,.3);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);align-items:flex-end;justify-content:center;padding:0;z-index:50}
+article{width:min(512px,100%);max-height:calc(100dvh - 72px);background:#f7f5f1;color:#1f1b17;border:0;border-radius:24px 24px 0 0;box-shadow:0 18px 50px rgba(31,27,23,.25);outline:1px solid rgba(0,0,0,.05);padding:20px 20px max(20px,env(safe-area-inset-bottom))}
+@media(min-width:640px){#overlay{align-items:center}article{border-radius:24px;padding-bottom:24px}}
+article small{display:block;margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mu-accent)}
+article h1{font:800 26px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;margin:4px 0 0}
+article p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#4a433c}
+article small+p,article #body small{color:var(--mu-accent)}
+article img{max-width:100%;border-radius:12px;margin-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+footer button{white-space:nowrap;flex:1 1 120px;min-height:48px;border-radius:12px;border:0;outline:1px solid rgba(0,0,0,.1);background:transparent;color:#1f1b17;font-size:14px;font-weight:600;padding:0 16px}
+footer button:first-child{flex:2 1 180px;background:var(--mu-accent);color:#fff;outline:0;font-size:15px;font-weight:700}
+footer button:hover,footer button:focus-visible{outline:2px solid var(--mu-accent)}
+#stick{background:rgba(247,245,241,.35);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(31,27,23,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#stick i{background:var(--mu-accent)!important;border:0!important;box-shadow:0 4px 12px rgba(31,27,23,.3)}
+.meter{background:rgba(31,27,23,.1)}.meter span{background:rgba(184,116,46,.55)}.meter i{border-left-color:#1f1b17}
+.tray span{background:rgba(31,27,23,.06);color:#1f1b17}
+.tiles button{background:#fff;outline:1px solid rgba(0,0,0,.1)}.tiles:before,.tiles:after{background:var(--mu-accent)}
+.tiles svg path{stroke:var(--mu-accent)!important}
+#reticle{border-color:rgba(31,27,23,.7)}#reticle.ready{border-color:#1f9d63}

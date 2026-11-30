@@ -744,7 +744,7 @@
         if (!AC || audio) return;
         audio = new AC();
         if (audio.state === 'suspended') audio.resume();
-        masterGain = audio.createGain(); masterGain.gain.value = muted ? 0 : .72; masterGain.connect(audio.destination);
+        masterGain = audio.createGain(); masterGain.gain.value = muted ? 0 : .9 * MirasUI.settings.get().volume; masterGain.connect(audio.destination);
         const length = audio.sampleRate * 2, buffer = audio.createBuffer(1, length, audio.sampleRate), data = buffer.getChannelData(0);
         for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * .16;
         stepBuffer = audio.createBuffer(1, Math.floor(audio.sampleRate * .09), audio.sampleRate);
@@ -925,6 +925,23 @@
       if (wants && canvas.requestPointerLock) canvas.requestPointerLock()?.catch(() => {});
     }
     $('#home').addEventListener('click', () => openLevelSelect());
+    // ---- Miras. Haritası ortak arayüzü (public/miras-ui): ≡ menü, görev rozeti, etkileşim istemi, ortak ayarlar ----
+    MirasUI.init({ accent: '#d9703f' });
+    MirasUI.settings.on(st => { muted = st.muted; if (masterGain && audio) masterGain.gain.setTargetAtTime(muted ? 0 : .9 * st.volume, audio.currentTime, .15); });
+    let resumeActive = false;
+    MirasUI.menu.configure({
+      help: [{ icon: 'walk', text: 'WASD ya da joystick ile yürü' }, { icon: 'mouse', text: 'Fareyi basılı tutup sürükle ya da ekranı sürükle: bak' }, { icon: 'search', text: 'Biriyle ya da bir şeyle yan yana gel: E ile konuş / keşfet' }],
+      extra: [{ label: 'Bölüm seçimi', icon: 'map', run: () => openLevelSelect() }],
+      onOpen: () => { resumeActive = active; active = false; looking = false; player.vx = 0; player.vz = 0; releaseStick(); for (const k in keys) keys[k] = false; if (document.pointerLockElement) document.exitPointerLock(); },
+      onClose: () => { if (resumeActive) active = true; resumeActive = false; },
+    });
+    window.addEventListener('keydown', e => { if (e.code === 'Escape' && active && !isTalking && !MirasUI.menu.isOpen()) MirasUI.menu.open(); });
+    function syncUI() {
+      MirasUI.objective($('#hud').classList.contains('hidden') ? null : { label: $('#quest-text').textContent, sub: $('#level-name').textContent, done: Number($('#collect-count').textContent) || 0, total: parseInt($('#collect-total').textContent.replace(/\D/g, ''), 10) || undefined });
+      const h = $('#interaction-hint');
+      if (active && !h.classList.contains('hidden') && h.textContent) MirasUI.prompt(h.textContent.replace(/^E\s*[—-]\s*/, ''), interact); else MirasUI.prompt(null);
+    }
+    for (const sel of ['#hud', '#interaction-hint']) new MutationObserver(syncUI).observe($(sel), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
     $('#start').addEventListener('click', () => openLevelSelect());
     $('#level-back').addEventListener('click', () => {
       $('#level-select').classList.add('hidden');
@@ -937,8 +954,8 @@
     document.addEventListener('mousemove', e => {
       if (!active || isTalking) return;
       if (isLocked) {
-        targetYaw -= e.movementX * .0023;
-        targetPitch = THREE.MathUtils.clamp(targetPitch - e.movementY * .002, -1.05, .95);
+        targetYaw -= e.movementX * .0023 * MirasUI.settings.get().sensitivity;
+        targetPitch = THREE.MathUtils.clamp(targetPitch - e.movementY * .002 * MirasUI.settings.get().sensitivity, -1.05, .95);
       }
     });
     canvas.addEventListener('pointerdown', e => {
@@ -949,7 +966,7 @@
       if (!active || isTalking || !looking || (canvas._lookId !== undefined && e.pointerId !== canvas._lookId)) return;
       if (e.pointerType === 'touch' || !isLocked) {
         const dx = e.clientX - canvas._lastX, dy = e.clientY - canvas._lastY;
-        targetYaw -= dx * .005; targetPitch = THREE.MathUtils.clamp(targetPitch - dy * .004, -1.05, .95);
+        const sk = MirasUI.settings.get().sensitivity; targetYaw -= dx * .005 * sk; targetPitch = THREE.MathUtils.clamp(targetPitch - dy * .004 * sk, -1.05, .95);
         canvas._lastX = e.clientX; canvas._lastY = e.clientY;
       }
     });
