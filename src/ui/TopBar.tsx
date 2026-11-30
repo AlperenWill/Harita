@@ -13,9 +13,8 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <div className="brand glass" aria-label="Miras. Haritası">
+      <div className="brand glass" aria-label="Miras.">
         <span className="logo-red">M</span><span className="logo-white">iras</span><span className="logo-red">.</span>
-        <span className="logo-white brand-long">&nbsp;Haritası</span>
       </div>
       <nav className="crumbs glass" aria-label="Konum">
         {level !== 'country' && (
