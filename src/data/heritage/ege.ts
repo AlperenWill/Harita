@@ -143,5 +143,11 @@ const sites: HeritageSite[] = [
     summary: 'Antik Smyrna’nın kent meydanı; MS 178 depreminden sonra İmparator Marcus Aurelius döneminde yeniden inşa edildi.',
     didYouKnow: 'Bazilikanın bodrum katındaki duvarlarda antik dönemden kalma yazı ve çizimler (grafitiler) korunmuştur.',
   },
+  {
+    id: 'germiyan-sokagi', name: 'Germiyan Sokağı', province: 'Kütahya', category: 'mimari', period: 'osmanli',
+    coord: [29.9830, 39.4190], wiki: 'Germiyan Sokağı',
+    summary: 'Kütahya’nın tarihî konak dokusunu taşıyan sokak; çıkmalı üst katlar, geniş saçaklar ve ahşap payandalarla bilinir. (Haritadaki nokta yaklaşıktır.)',
+    didYouKnow: 'Sokağın yakınındaki Kent Tarihi Müzesi, Kütahya tarihini tarih öncesinden Cumhuriyet’e belgelerle anlatır.',
+  },
 ];
 export default sites;
