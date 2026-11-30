@@ -53,6 +53,7 @@ Oyunda kullanımı: `const G = useSettings()`; kademe `initialTier(G)`, otomatik
   bakılan yöne yürütür, yolun çevresindeki koridorda serbestçe dolaşılır (`shared/route.ts`: `walkFree`, `freeStep`, `freePos`; genişlik
   oyuna göre 1,2–5 m). Kamera rotayı kendiliğinden izlemez. Galata'da kapılar hep açıktır, menüden istenen kata geçilir.
 - Dokunmatik: sol alttaki joystick yürür (rotalı eski oyunlarda dikey sürükleme), ekranın geri kalanında sürükleme bakar.
+- Zip ile gelen oyunlar (Konya, Antalya, Şanlıurfa, İzmir-Efes, Şehir Atlası, Saha Defteri) aynı kuralı izler: imleç kilitlenmez, basılı tutup sürükleyerek bakılır; kilit Ayarlar'da isteğe bağlıdır (`localStorage` `miras-oyun-ayarlari` › `pointerLock`). Bölümler baştan açıktır; Konya'da görevler sırasızdır.
 - Akdamar adası yörünge kamerasıdır (yürüyüş değil): sürükleyerek döndür, tekerlek yaklaştırır.
 
 ## Bir oyunu geçirmek

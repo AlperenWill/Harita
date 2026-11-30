@@ -12,7 +12,7 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
   if(!['auto','low','medium','high'].includes(prefs.graphics))prefs.graphics='auto';
   const copy={series:"TARİHÎ KONYA'NIN İZİNDE",start:'Yeni keşif',resume:'Keşfe devam et',levels:'Mekân seçimi',settings:'Ayarlar',
   back:'Geri',menu:'Ana menü',pause:'Keşif duraklatıldı',quiz:'Bilgi sınavı',complete:'Bölümü tamamla',
-  controls:'WASD: yürü · Fare: bak · Shift: koş · E: incele · J: günlük · Esc: duraklat',mobile:'Sol çubuk: yürü · Sağ tarafı sürükle: bak · Araştır: etkileşim · Koş: hızlan',
+  controls:'WASD: yürü · Fare: basılı tutup sürükle: bak · Shift: koş · E: incele · J: günlük · Esc: duraklat',mobile:'Sol çubuk: yürü · Sağ tarafı sürükle: bak · Araştır: etkileşim · Koş: hızlan',
   graphics:'Grafik kalitesi',sound:'Ses sistemi',auto:'Uyarlanabilir',low:'Düşük',medium:'Orta',high:'Yüksek',on:'Açık',off:'Kapalı',
   inspect:'İncele',sprint:'Koş',journal:'Tarihî günlük',next:'Sonraki soru',retry:'Tekrar dene',return:'Keşfe dön',
   wrong:'Notları tekrar incele',correct:'Doğru!',source:'Tarihî kaynak ↗',restart:'Mevcut keşif kaydı silinsin mi?',cancel:'Vazgeç',
@@ -25,7 +25,7 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
   const start={x:0,z:24,yaw:0,pitch:0,found:[],observed:[],accepted:[],legacy:[],complete:false,room:false};
   let campaign=read('campaign',null);
   if(!campaign || campaign.version!==3 || !Array.isArray(campaign.chapters))campaign={version:3,chapter:0,unlocked:0,chapters:[]};
-  campaign.unlocked=Math.max(0,Math.min(2,Number(campaign.unlocked)||0));
+  campaign.unlocked=2;   // Miras. Haritası: bölümler sırayla kilitli değil, hepsi baştan açık
   let chapterIndex=Math.max(0,Math.min(campaign.unlocked,Number(campaign.chapter)||0));
   let worldChapter=-1,points=[],sites=chapters[chapterIndex].sites;
   const guidePoint={id:'guide',x:3,z:22,kind:'guide',tr:['Rehber Deniz']};
@@ -234,8 +234,10 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
       startMusic();
     }catch{/* Audio is optional when unavailable in the browser. */}
   }
+  // Miras. Haritası: imleç kilidi artık varsayılan değil (Menü › Ayarlar › İmleç kilidi ile açılır); fareyle basılı tutup sürükleyerek bakılır.
+  const wantsLock=()=>{try{return !!JSON.parse(localStorage.getItem("miras-oyun-ayarlari")||"{}").pointerLock}catch{return false}};
   function captureMouse(){
-    if(touch || state!=="playing")return;
+    if(touch || state!=="playing" || !wantsLock())return;
     try {const result=renderer.domElement.requestPointerLock?.();result?.catch(()=>{});}catch{}
   }
   function rotate(dx,dy){
@@ -450,7 +452,8 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
 
   function allObserved(site){return site.clues.every(clue=>player.observed.includes(clue.id));}
   function missionTarget(){
-    const site=sites.find(s=>!player.found.includes(s.id));
+    const open=sites.filter(s=>!player.found.includes(s.id));
+    const site=open.find(s=>player.accepted.includes(s.id))||open[0];   // üstlenilmiş görev önde; yoksa ilk açık görev (yalnızca öneri)
     if(!site)return null;
     if(!player.accepted.includes(site.id))return site;
     return site.clues.find(clue=>!player.observed.includes(clue.id))||site;
@@ -459,9 +462,10 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
     if(point.kind==='guide')return !player.room;
     if(point.kind==='ladder')return true;
     if(player.room)return false;
-    const current=sites.find(s=>!player.found.includes(s.id));
-    if(!current)return point.kind!=='clue';
-    return point===current || (point.parent===current.id && player.accepted.includes(current.id) && !player.observed.includes(point.id));
+    // Miras. Haritası: görevler istenen sırayla yapılır; bitmemiş her görev ve üstlenilmiş görevin gözlem noktaları açık
+    if(!sites.some(s=>!player.found.includes(s.id)))return point.kind!=='clue';
+    if(point.kind==='clue')return player.accepted.includes(point.parent)&&!player.found.includes(point.parent)&&!player.observed.includes(point.id);
+    return !player.found.includes(point.id);
   }
 
 
@@ -520,7 +524,7 @@ collision grid, renderer lifecycle, mission state, settings, save and journal fl
   let musicGain;
   const tutorialSteps=[
     ["move","W A S D","Yürümeyi dene.","Soldaki çubuğu sürükleyerek yürü."],
-    ["look","↔","Fareyle etrafına bak.","Ekranın sağını sürükleyerek etrafına bak."],
+    ["look","↔","Fareyi basılı tutup sürükleyerek etrafına bak.","Ekranın sağını sürükleyerek etrafına bak."],
     ["interact","E","Altın hedef işaretine yaklaş. E ile araştır.","Altın hedefe yaklaş. ARAŞTIR düğmesine dokun."],
     ["evidence","◇","Görevi üstlen. İşaretli kanıt noktasını incele.","Görevi üstlen. İşaretli kanıt noktasını incele."],
     ["journal","J","Günlüğü J ile aç. Bulduğun kanıtları burada gör.","Günlük düğmesine dokun. Kanıtlarını burada gör."],
