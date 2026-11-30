@@ -91,3 +91,24 @@
 .mu-note{margin:12px 0 0;font-size:11px;color:var(--mu-mut)}
 .mu-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;margin-top:8px;border:0;background:transparent;color:var(--mu-mut);font-size:14px;font-weight:600;cursor:pointer}
 @media(min-width:640px){.mu-start{align-items:center;background:rgba(31,27,23,.2)}.mu-start>div{border-radius:24px;padding-bottom:24px}}
+/* oyunun kendi panelleri (defter, harita, kart…): panel öğesine .mu-pnl sınıfı eklenince ortak açık görünüm alır */
+.mu-pnl{background:var(--mu-solid)!important;color:var(--mu-ink)!important;border:0!important;border-radius:24px!important;box-shadow:var(--mu-pop)!important;outline:1px solid rgba(0,0,0,.05)!important;font-family:var(--mu-font)!important;padding:20px!important;max-height:calc(100dvh - 32px)!important;overflow:auto;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+.mu-pnl :is(h1,h2,h3,h4){color:var(--mu-ink)!important;font-family:var(--mu-font)!important;font-weight:700!important;letter-spacing:0!important;text-shadow:none!important;line-height:1.3!important}
+.mu-pnl h1{font-size:24px!important}.mu-pnl h2{font-size:20px!important}.mu-pnl h3{font-size:16px!important}
+.mu-pnl :is(p,li,label,span,div,legend,summary,td,th,strong,em,b){color:var(--mu-sub);font-family:var(--mu-font)!important;text-shadow:none!important}
+.mu-pnl :is(p,li,label){font-size:14px;line-height:1.55}
+.mu-pnl :is(small,.caption,.overline,.eyebrow,.muted){color:var(--mu-mut)!important;font-family:var(--mu-font)!important;letter-spacing:.04em}
+.mu-pnl a{color:var(--mu-accent)!important}
+.mu-pnl :is(button,select,summary){font-family:var(--mu-font)!important;min-height:44px;border-radius:12px!important;border:0!important;outline:1px solid rgba(0,0,0,.1)!important;background:transparent!important;color:var(--mu-ink)!important;font-weight:600;font-size:14px;padding:0 14px;box-shadow:none!important;text-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
+.mu-pnl :is(button,summary):hover{background:rgba(0,0,0,.03)!important}
+.mu-pnl :is(.primary,button[aria-pressed=true],button.on,button.active,button.selected){background:var(--mu-accent)!important;color:var(--mu-accent-ink)!important;outline:0!important}
+.mu-pnl :is(input[type=range],input[type=checkbox],input[type=radio],progress){accent-color:var(--mu-accent)}
+.mu-pnl :is(input[type=text],input[type=search],textarea){border:0!important;outline:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;background:#fff!important;color:var(--mu-ink)!important;padding:10px 12px}
+.mu-pnl canvas{border-radius:12px;max-width:100%}
+.mu-pnl :is(article,li):not(:last-child){border-color:rgba(0,0,0,.08)!important}
+.mu-pnl :is(hr){border-color:rgba(0,0,0,.1)!important}
+/* dokunmatik kumanda (oyunun kendi joystick/koş düğmesi) */
+.mu-joy{background:rgba(247,245,241,.35)!important;border:2px solid rgba(255,255,255,.85)!important;box-shadow:0 6px 24px rgba(31,27,23,.14)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+.mu-knob{background:var(--mu-accent)!important;border:0!important;box-shadow:0 4px 12px rgba(31,27,23,.3)!important}
+.mu-btn{background:rgba(247,245,241,.85)!important;color:var(--mu-ink)!important;border:0!important;outline:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 6px 24px rgba(31,27,23,.14)!important;min-width:56px;min-height:48px;font:700 13px var(--mu-font)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mu-btn[aria-pressed=true]{background:var(--mu-accent)!important;color:var(--mu-accent-ink)!important}

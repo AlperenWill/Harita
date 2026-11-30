@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173a3c">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../miras-ui/miras-ui.css">
+  <script src="../miras-ui/miras-ui.js"></script>
+  <title>Bodrum — Tarih ve Denizin İzinde</title>
+  <script type="module" crossorigin src="./assets/index-CyrgSc71.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4Y-UG7fr.css">
+</head>
+<body data-mode="start">
+  <main id="game" aria-label="Bodrum keşif oyunu">
+    <canvas id="view" tabindex="-1" aria-label="Birinci şahıs gezi görünümü"></canvas>
+    <header class="hud" id="hud" hidden>
+      <div class="location"><strong id="place-name"></strong><small id="place-label">Yerleşim taslağı</small></div>
+      <nav aria-label="Gezi menüsü">
+        <button id="info" aria-label="Mekân hakkında">Bilgi</button>
+        <button id="journal">Defter</button>
+        <button id="places">Yerler</button>
+        <button id="pause" aria-label="Duraklat">Ⅱ</button>
+      </nav>
+    </header>
+    <div id="crosshair" aria-hidden="true"></div>
+    <div class="touch-controls" aria-label="Dokunmatik kontroller">
+      <div id="look-pad" aria-label="Bakış alanı"></div>
+      <div id="joystick" aria-label="Hareket joystick’i"><span id="thumb"></span></div>
+      <button id="touch-run" aria-pressed="false">Koş</button>
+      <button id="interaction-slot" hidden>İncele</button>
+    </div>
+    <output id="nearby-place" hidden></output>
+    <button id="quest-summary" hidden></button>
+    <output id="performance" hidden></output>
+    <div id="overlay">
+      <section id="start" class="panel hero" aria-labelledby="title">
+        <h1 id="title" aria-label="Bodrum — Tarih ve Denizin İzinde">Bodrum <span>Tarih ve Denizin İzinde</span></h1>
+        <p class="desktop-hint">WASD ile ilerle, fareyle sürükleyerek bak. Shift ile koş, E ile konuş veya incele, J ile defteri aç.</p>
+        <p class="touch-hint">Sol joystick ile ilerle, sağ tarafta sürükleyerek etrafına bak.</p>
+        <div class="actions"><button id="start-game" class="primary" disabled>Geziye başla</button><button id="continue-game" hidden>Devam et</button><button id="start-settings">Ayarlar</button></div>
+      </section>
+      <section id="settings" class="panel" aria-labelledby="settings-title" hidden>
+        <h2 id="settings-title">Duraklatıldı</h2>
+        <label for="sensitivity">Kamera hassasiyeti <output id="sensitivity-value"></output></label>
+        <input id="sensitivity" type="range" min="0.4" max="2.2" step="0.1" value="1">
+        <label for="quality">Grafik kalitesi</label>
+        <select id="quality"><option value="low">Düşük</option><option value="medium">Orta</option><option value="high">Yüksek</option></select>
+        <label class="check"><input type="checkbox" id="show-performance"> Performans göstergesi</label>
+        <label class="check"><input type="checkbox" id="ambient-enabled" checked> Çevre sesi</label>
+        <label class="check"><input type="checkbox" id="effects-enabled" checked> Ayak ve etkileşim sesleri</label>
+        <label for="sound-volume">Genel ses düzeyi</label>
+        <input id="sound-volume" type="range" min="0" max="1" step="0.05" value="0.7">
+        <label class="check"><input type="checkbox" id="show-quests" checked> Görev özetini göster</label>
+        <details><summary>Kontroller</summary><p>WASD veya yön tuşları · Shift ile koş · E ile etkileşim · J ile defter · Y ile Yerler · B ile fareyi kilitle · Esc ile kapat veya duraklat</p><p>Dokunmatik ekranda sol joystick ve sağ bakış alanını birlikte kullanabilirsin. “Koş” düğmesi koşuyu açıp kapatır.</p></details>
+        <div class="actions">
+          <button class="primary" id="resume">Devam et</button>
+          <button id="settings-places">Yerler</button>
+          <button id="settings-info">Bilgi</button>
+          <button id="settings-journal">Defter</button>
+          <button id="settings-plan" hidden>Mekân planı</button>
+        </div>
+      </section>
+      <section id="layout-plan" class="panel plan-panel" aria-labelledby="layout-title" hidden>
+        <div class="plan-heading">
+          <h2 id="layout-title">Geliştirici mekân planı</h2>
+          <button id="close-plan">Duraklatma menüsüne dön</button>
+        </div>
+        <p id="plan-summary"></p>
+        <div class="plan-grid">
+          <div>
+            <label for="plan-level">Gösterilen kat</label>
+            <select id="plan-level"></select>
+            <canvas id="plan-canvas" width="920" height="690" aria-label="Alanların ve rotaların üstten çizimi"></canvas>
+            <button id="plan-download">Üstten görünümü PNG olarak indir</button>
+          </div>
+          <div>
+            <label for="plan-area">İncelenen alan</label>
+            <select id="plan-area"></select>
+            <div id="plan-detail"></div>
+          </div>
+        </div>
+      </section>
+      <section id="destinations" class="panel destinations" role="dialog" aria-modal="true" aria-labelledby="destinations-title" hidden>
+        <div class="plan-heading"><h2 id="destinations-title">Yerler</h2><button id="close-places">Geziye dön</button></div>
+        <div id="place-list"></div>
+        <p id="storage-note" role="status" hidden>Ziyaretler yalnızca bu oturumda tutuluyor.</p>
+      </section>
+      <section id="discovery" class="panel" aria-labelledby="discovery-title" hidden>
+        <h2 id="discovery-title">Mekân hakkında</h2>
+        <div id="discovery-content"></div>
+        <button id="close-info">Geziye dön</button>
+      </section>
+      <section id="exhibit" class="panel exhibit-panel" role="dialog" aria-modal="true" aria-labelledby="exhibit-title" hidden>
+        <div class="plan-heading"><h2 id="exhibit-title"></h2><div class="actions"><button id="places-from-exhibit">Yerler</button><button id="close-exhibit">Kapat</button></div></div>
+        <div class="exhibit-grid" id="exhibit-grid">
+          <div id="exhibit-model" hidden>
+            <div id="preview-host"></div>
+            <div class="preview-controls">
+              <label for="preview-zoom">Yakınlaştırma</label>
+              <input id="preview-zoom" type="range" min="1.25" max="3.9" step="0.05" value="1.85" dir="rtl">
+              <button id="preview-reset">Görünümü sıfırla</button>
+            </div>
+          </div>
+          <div>
+            <p id="exhibit-category"></p>
+            <p id="exhibit-summary"></p>
+            <p id="exhibit-status" class="visit-status"></p>
+            <div id="exhibit-feature"></div>
+            <details id="exhibit-more"><summary>Daha fazla bilgi ve kaynaklar</summary>
+              <p id="exhibit-detail"></p><ul id="exhibit-sources"></ul>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="conversation" class="panel journey-panel" role="dialog" aria-modal="true" aria-labelledby="talk-title" hidden>
+        <div class="plan-heading"><h2 id="talk-title"></h2><div class="actions"><button id="places-from-talk">Yerler</button><button id="close-talk">Kapat</button></div></div>
+        <p id="talk-role" class="visit-status"></p>
+        <div id="talk-content"></div>
+      </section>
+      <section id="extra-inspection" class="panel exhibit-panel" role="dialog" aria-modal="true" aria-labelledby="extra-title" hidden>
+        <div class="plan-heading"><h2 id="extra-title"></h2><div class="actions"><button id="extra-places">Yerler</button><button id="extra-close">Kapat</button></div></div>
+        <div class="exhibit-grid has-model">
+          <div><div id="extra-preview" class="extra-preview"></div>
+            <div class="preview-controls">
+              <label for="extra-zoom">Yakınlaştırma</label><input id="extra-zoom" type="range" min="1.25" max="3.9" step="0.05" dir="rtl">
+              <button id="extra-reset">Görünümü sıfırla</button>
+            </div>
+          </div>
+          <div id="extra-content"></div>
+        </div>
+      </section>
+      <section id="binocular" role="dialog" aria-modal="true" aria-label="Manzara dürbünü" hidden>
+        <div id="scope-look" tabindex="0" aria-label="Bakış alanı. Ok tuşlarıyla veya sürükleyerek bak."></div>
+        <div id="scope-markers" aria-hidden="true"></div>
+        <div class="scope-reticle" aria-hidden="true">+</div>
+        <div class="scope-top actions"><button id="scope-minus" aria-label="Uzaklaştır">−</button><button id="scope-plus" aria-label="Yakınlaştır">+</button><button id="scope-places">Yerler</button><button id="scope-close">Çık</button></div>
+        <div id="scope-info" aria-live="polite"></div>
+      </section>
+      <section id="travel-journal" class="panel journey-panel" role="dialog" aria-modal="true" aria-labelledby="journal-title" hidden>
+        <div class="plan-heading"><h2 id="journal-title">Bodrum Gezi Defterim</h2><button id="close-journal">Kapat</button></div>
+        <div class="actions" aria-label="Defter bölümleri">
+          <button id="journal-discoveries" aria-pressed="true">Keşifler</button>
+          <button id="journal-quests" aria-pressed="false">Görevler</button>
+        </div>
+        <p id="journal-storage" role="status" hidden>İlerlemen bu oturumda tutuluyor.</p>
+        <div id="journal-content"></div>
+      </section>
+      <section id="loading" class="panel" aria-live="polite" hidden><h2 id="loading-target"></h2><p id="phase"></p><progress aria-label="Mekân yükleniyor"></progress></section>
+      <section id="failure" class="panel" aria-labelledby="failure-title" hidden>
+        <h2 id="failure-title">Gezi açılamadı</h2><p id="error-detail"></p>
+        <div class="actions"><button id="retry">Tekrar dene</button><button id="back-from-error" hidden>Önceki mekâna dön</button></div>
+      </section>
+    </div>
+    <p id="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

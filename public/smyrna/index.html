@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smyrna Antik Kenti – Zamanın İzinde</title>
+<link rel="stylesheet" href="../miras-ui/miras-ui.css">
+<script src="../miras-ui/miras-ui.js"></script>
+  <script type="module" crossorigin src="./assets/index-CkgcNH7N.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-core-DEaVcqRW.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-renderer-3f1y0Wvu.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-B6TLyik4.css">
+</head>
+<body>
+<main id="game">
+<canvas aria-label="Üç boyutlu keşif alanı"></canvas>
+<div id="hud" hidden><span>SMYRNA</span><div><button id="journal" aria-keyshortcuts="J" title="Keşif ve görev günlüğü · J">Günlük</button> <button data-settings>Ayarlar</button> <button id="pause">Menü</button></div></div>
+<p id="audio-status" role="status" hidden></p>
+<p id="save-warning" role="status" hidden>İlerleme bu cihazda kaydedilemedi. Bu oturumda keşfe devam edebilirsin.</p>
+<div id="touch" hidden><div id="stick" aria-label="Yürümek için sürükle"><i></i></div><div id="look" aria-label="Bakmak için sürükle"></div><span class="look-hint">Etrafa bakmak için sürükle</span></div>
+<section id="menu" aria-labelledby="title">
+<div class="panel">
+<p class="eyebrow">BİR TARİH KEŞFİ</p>
+<h1 id="title">Smyrna<br>Antik Kenti</h1>
+<p class="subtitle">Zamanın İzinde</p>
+<p class="description">Taş yolları izle, kalıntılara yaklaş, merak ettiklerini sor. Namazgâh Agorası’ndan esinlenen şematik alanı kendi hızında keşfet.</p>
+<p class="quiet">Serbestçe gezebilir, görevleri istediğinde seçebilirsin.</p>
+<div class="menu-actions"><button id="start">Keşfe başla</button><button class="secondary" data-settings>Ayarlar ve yardım</button></div>
+<p id="status" role="status"></p>
+</div>
+<footer><span class="desktop"><kbd>W A S D</kbd> Yürü &nbsp; <kbd>E</kbd> İncele &nbsp; <kbd>J</kbd> Günlük &nbsp; <kbd>Esc</kbd> Menü</span><span class="mobile">Sol kumandayı sürükle · Sağ alanda etrafa bak</span></footer>
+</section>
+</main>
+</body>
+</html>

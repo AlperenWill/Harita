@@ -149,5 +149,35 @@ const sites: HeritageSite[] = [
     summary: 'Kütahya’nın tarihî konak dokusunu taşıyan sokak; çıkmalı üst katlar, geniş saçaklar ve ahşap payandalarla bilinir. (Haritadaki nokta yaklaşıktır.)',
     didYouKnow: 'Sokağın yakınındaki Kent Tarihi Müzesi, Kütahya tarihini tarih öncesinden Cumhuriyet’e belgelerle anlatır.',
   },
+  {
+    id: 'kusadasi-guvercinada', name: 'Güvercinada ve Kuşadası Kıyısı', province: 'Aydın', category: 'mimari', period: 'osmanli',
+    coord: [27.2620, 37.8625], wiki: 'Güvercinada',
+    summary: 'Kuşadası’nın kıyısına bir mendirekle bağlanan küçük ada; surlu kalesi ve çevresindeki çarşı ile Öküz Mehmet Paşa Kervansarayı kentin Osmanlı dönemi dokusunu gösterir. (Haritadaki nokta yaklaşıktır.)',
+    didYouKnow: 'Güvercinada adını, eskiden adada çok sayıda güvercin yaşamasından alır.',
+  },
+  {
+    id: 'alacati', name: 'Alaçatı', province: 'İzmir', category: 'mimari', period: 'osmanli',
+    coord: [26.3745, 38.2735], wiki: 'Alaçatı',
+    summary: 'Çeşme yarımadasında, taş evleri, dar sokakları ve renkli kapı-pencere ayrıntılarıyla bilinen tarihî yerleşim. (Haritadaki nokta yaklaşıktır.)',
+    didYouKnow: 'Alaçatı’nın taş evleri çoğunlukla 19. yüzyıldan kalmadır ve yerel taş ocaklarından çıkarılan taşla örülmüştür.',
+  },
+  {
+    id: 'aigai', name: 'Aigai Antik Kenti', province: 'Manisa', category: 'arkeoloji', period: 'antik',
+    coord: [27.1886, 38.8311], wiki: 'Aigai (Aeolis)',
+    summary: 'Yunt Dağı’nın yamaçlarına kurulmuş Aiol kenti; agora, bouleuterion ve tiyatro gibi yapıları kazılarla ortaya çıkarılmaktadır.',
+    didYouKnow: 'Aigai, Aiol Birliği’ni oluşturan kentlerden biridir ve yüzyıllarca yamaçtaki konumuyla tanınmıştır.',
+  },
+  {
+    id: 'myndos', name: 'Myndos Antik Kenti (Gümüşlük)', province: 'Muğla', category: 'arkeoloji', period: 'antik',
+    coord: [27.2333, 37.0531], wiki: 'Myndus',
+    summary: 'Bodrum Yarımadası’nın batı ucunda, bugünkü Gümüşlük’te yer alan antik Karia liman kenti; surları ve deniz altındaki kalıntılarıyla bilinir.',
+    didYouKnow: 'Myndos, Büyük İskender’in Halikarnassos kuşatması sırasında anılan kentlerden biridir.',
+  },
+  {
+    id: 'usak-ataturk-evi', name: 'Uşak Atatürk ve Etnografya Müzesi', province: 'Uşak', category: 'muze', period: 'cumhuriyet',
+    coord: [29.4060, 38.6735], wiki: 'Uşak Atatürk ve Etnografya Müzesi',
+    summary: '1890’larda yapılan konak, Kurtuluş Savaşı sırasında Atatürk’ün Uşak’taki karargâhı olarak kullanıldı; bugün müze olarak etnografya koleksiyonuyla birlikte gezilir. (Haritadaki nokta yaklaşıktır.)',
+    didYouKnow: 'Müze binası aynı zamanda Uşak’ın geleneksel konut mimarisinden bir örnektir.',
+  },
 ];
 export default sites;

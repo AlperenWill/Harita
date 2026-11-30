@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122c31">
+<title>Kuşadası — Kıyıda Bir Gün</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../miras-ui/miras-ui.css">
+<link rel="stylesheet" href="./style.css">
+<script src="../miras-ui/miras-ui.js"></script>
+</head>
+<body>
+<canvas id="view" aria-label="Kuşadası'nın gezilebilir üç boyutlu kıyı sahnesi"></canvas>
+<header class="mast"><span class="mark" aria-hidden="true">✦</span><span>Kıyıda Bir Gün</span></header>
+<main id="intro" class="overlay">
+  <section class="intro">
+    <p class="eyebrow">EGE KIYILARI / AYDIN</p>
+    <h1>Kuşadası</h1>
+    <p class="subtitle">Kıyıda bir gün</p>
+    <div class="start-actions">
+      <button id="start" class="primary" disabled>Keşfe başla</button>
+      <button id="continue" class="primary" hidden>Devam et</button>
+      <button id="settings" class="secondary">Ayarlar</button>
+      <button id="controls" class="secondary">Kontroller</button>
+    </div>
+    <p class="note">Mesafeleri düzenlenmiş keşif haritası.<br>Tarihî yapılar kaynaklara göre, sokaklar ve işletmeler yorumlanarak modellendi.</p>
+    <p id="error" role="alert" hidden></p>
+    <noscript>Oyunu açmak için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+  </section>
+</main>
+<div id="hud" hidden>
+  <div class="tools" aria-label="Oyun menüsü">
+    <button id="map" aria-label="Harita">Harita</button>
+    <button id="journal" aria-label="Keşif defteri">Defter</button>
+    <button id="camera" aria-label="Fotoğraf modu">Fotoğraf</button>
+    <button id="pause" aria-label="Duraklat">Ⅱ</button>
+  </div>
+  <span id="area" class="location">Sahil</span>
+  <span id="objective" class="objective" hidden></span>
+  <div class="reticle" aria-hidden="true"></div>
+  <p class="desktop hint">WASD / Oklar · Hareket　 Shift · Koş　 E · Etkileşim　 Esc · Duraklat</p>
+  <span id="prompt" class="prompt" hidden></span>
+  <div id="move" class="pad" aria-label="Hareket alanı"><span></span></div>
+  <div id="look" aria-label="Kamera bakış alanı"></div>
+  <div class="touch-actions">
+    <button id="sprint" aria-pressed="false">Koş</button>
+    <button id="interact">Etkileşim</button>
+  </div>
+</div>
+<section id="photo" class="photo" aria-label="Fotoğraf modu" hidden>
+  <button id="take" class="primary">Fotoğraf çek</button>
+  <a id="photo-download" class="secondary" download hidden>PNG indir</a>
+  <img id="photo-preview" alt="Çekilen fotoğrafın önizlemesi" hidden>
+  <output id="photo-target" aria-live="polite"></output>
+  <label>Yakınlaştırma <input id="zoom" type="range" min="100" max="160" value="100"></label>
+  <button id="exit-photo" class="secondary">Keşfe dön</button>
+</section>
+<p id="notification" role="status" aria-live="polite" hidden></p>
+<pre id="debug" hidden></pre>
+<dialog id="panel" aria-labelledby="panel-title">
+  <h2 id="panel-title"></h2>
+  <div id="panel-body"></div>
+  <button id="panel-close" class="primary">Kapat</button>
+</dialog>
+<script type="module" src="./src/main.js" onerror="const message=document.getElementById('error'); message.textContent='Oyun dosyaları yüklenemedi. Sayfayı yeniden yükleyin.'; message.hidden=false;"></script>
+</body>
+</html>
