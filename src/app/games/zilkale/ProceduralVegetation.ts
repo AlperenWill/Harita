@@ -27,7 +27,7 @@ export const BOUNDS = { x0: -130, x1: 130, z0: 40, z1: -400 } as const;
 export interface Placed { x: number; y: number; z: number; s: number; r: number; far: boolean }
 /** Tür başına sayılar (yüksek kademe); düşükte alt bitki %50 */
 export function budget(kind: Kind, tier: Tier): number {
-  const hi: Record<Kind, number> = { fern: 4200, moss: 1600, rhodo: 700, spruce: 1500, alder: 120 };
+  const hi: Record<Kind, number> = { fern: 2800, moss: 1100, rhodo: 480, spruce: 1000, alder: 100 };   // performans için ~%35 azaltıldı
   const k = tier === 'high' ? 1 : tier === 'medium' ? 0.7 : kind === 'spruce' || kind === 'alder' ? 0.55 : 0.5;
   return Math.round(hi[kind] * k);
 }
