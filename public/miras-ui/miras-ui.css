@@ -112,3 +112,16 @@
 .mu-knob{background:var(--mu-accent)!important;border:0!important;box-shadow:0 4px 12px rgba(31,27,23,.3)!important}
 .mu-btn{background:rgba(247,245,241,.85)!important;color:var(--mu-ink)!important;border:0!important;outline:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 6px 24px rgba(31,27,23,.14)!important;min-width:56px;min-height:48px;font:700 13px var(--mu-font)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mu-btn[aria-pressed=true]{background:var(--mu-accent)!important;color:var(--mu-accent-ink)!important}
+/* panel içi okunurluk: oyunun koyu kartları ve açık renkli yazıları açık temaya çekilir */
+.mu-pnl :is(p,li,label,span,div,legend,td,th,strong,em,b,dt,dd,figcaption,small,output){color:var(--mu-sub)!important}
+.mu-pnl :is(h1,h2,h3,h4,h5){color:var(--mu-ink)!important}
+.mu-pnl :is(article,section,figure,details,dl,aside,fieldset){background:transparent!important;border-color:rgba(0,0,0,.08)!important;box-shadow:none!important}
+.mu-pnl article{background:rgba(0,0,0,.035)!important;border-radius:12px!important}
+.mu-pnl header{background:var(--mu-solid)!important;color:var(--mu-ink)!important}
+.mu-pnl :is(.primary,button[aria-pressed=true],button.on,button.active,button.selected) *{color:var(--mu-accent-ink)!important}
+/* başlığa odak verilince çıkan çerçeve (oyunlar paneli açınca başlığa odaklanıyor) */
+:is(h1,h2,h3)[tabindex="-1"]:focus,.mu-pnl :is(h1,h2,h3):focus{outline:none!important}
+/* bir oyun paneli ya da menü açıkken ≡ ve görev rozeti gizlenir (panelin Kapat düğmesinin üstüne binmesin) */
+.mu-layer.mu-hide .mu-top{visibility:hidden}
+/* telefonda E istemi joystick ve koş düğmesinin üstünde dursun */
+@media(pointer:coarse){.mu-prompt{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 150px)}}

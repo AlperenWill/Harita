@@ -174,5 +174,13 @@
     S.prompt.hidden = false;
   }
 
+  /* bir oyun paneli (.mu-pnl) ya da menü açıkken üst katman gizlenir */
+  function panelOpen() {
+    var list = document.querySelectorAll('.mu-pnl');
+    for (var i = 0; i < list.length; i++) { var e = list[i]; if (e.tagName === 'DIALOG' ? e.open : e.getClientRects().length > 0) return true; }
+    return false;
+  }
+  setInterval(function () { if (S.layer) S.layer.classList.toggle('mu-hide', menu.isOpen() || panelOpen()); }, 200);
+
   window.MirasUI = { init: init, objective: objective, topButton: topButton, menu: menu, sheet: sheet, closeSheet: closeSheet, start: start, closeStart: closeStart, toast: toast, prompt: prompt, settings: settings, icons: I };
 })();

@@ -29,3 +29,9 @@ Zip ile gelen Vite/Node projeleri derlenip `public/<klasör>/` altına konuldu. 
 - Kuşadası, Alaçatı ve Uşak noktalarının koordinatları yaklaşıktır (haritadaki nokta ilçe/merkez düzeyinde).
 - Oyun içi tarihî içerik zip yazarlarına aittir; bu çalışmada yeniden doğrulanmadı.
 - Kare hızı ve gerçek cihaz davranışı ölçülmedi; yalnızca derleme ve veri testleri çalıştırıldı. Aigai, Bodrum, Myndos, Uşak, Alaçatı ve Germiyan köprüleri tarayıcıda uçtan uca denenmedi.
+
+## Panel düzeltmeleri (2. tur)
+- `miras-ui.css`: `.mu-pnl` içindeki koyu kartlar ve açık renkli yazılar açık temaya çekildi (Bodrum "Yerler", "Mekân hakkında", defter). Panel açılınca başlıkta çıkan odak çerçevesi kaldırıldı. Telefonda E istemi joystick'in üstüne alındı.
+- `miras-ui.js`: bir oyun paneli ya da menü açıkken ≡ ve görev rozeti gizlenir; ≡ artık panellerin "Kapat" düğmesinin üstüne binmez.
+- Smyrna: günlük penceresi sonradan oluşturulduğu için ortak görünüm her an yeniden uygulanıyor.
+- Alaçatı: gezi atlası açılınca duraklatma menüsü üstüne açılmıyor; konuşma seçenekleri tam genişlikte ve sola hizalı.

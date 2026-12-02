@@ -19,3 +19,6 @@
 #photo-controls button,#seat-controls button{background:rgba(247,245,241,.92)!important;color:#1f1b17!important;border:0!important;border-radius:999px!important;box-shadow:0 6px 24px rgba(31,27,23,.14);font-weight:700;min-height:44px}
 #touch #run{background:rgba(247,245,241,.85)!important;color:#1f1b17!important;border:0!important;border-radius:999px!important;box-shadow:0 6px 24px rgba(31,27,23,.14)}
 #crosshair{filter:invert(1) drop-shadow(0 0 1px rgba(255,255,255,.9))}
+/* panel içi: krem ara zeminler kaldırılır, konuşma seçenekleri tam genişlikte ve sola hizalı */
+#inspection div,#adventure-panel div,#adventure-panel header,.map-panel div{background-color:transparent!important}
+#inspection-choices button,#adventure-panel .adventure-content>button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;min-height:44px;height:auto;white-space:normal;line-height:1.35}

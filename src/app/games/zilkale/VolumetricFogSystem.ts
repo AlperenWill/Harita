@@ -20,7 +20,7 @@
  */
 import { REVEALS, ROUTE_LEN } from './valley';
 
-export const BASE_DENSITY = 0.032;          // σ (1/m): FogExp2 ile ~55 m'de görünürlük %5'e düşer (e^(−(σd)²) = 0,05 → σd ≈ 1,73)
+export const BASE_DENSITY = 0.026;          // σ (1/m): FogExp2 ile ~67 m'de görünürlük %5'e düşer (e^(−(σd)²) = 0,05 → σd ≈ 1,73); performans için biraz açıldı
 export const CLEAR_FACTOR = 0.12;           // açılma anında yoğunluk oranı
 export const G_HG = 0.6;
 
@@ -66,10 +66,11 @@ export type Tier = 'low' | 'medium' | 'high';
 export function fogPlan(tier: Tier, saver: boolean) {
   return {
     tier, saver, linear: saver,
-    sheets: saver ? 0 : tier === 'high' ? 36 : tier === 'medium' ? 22 : 12,
-    shafts: saver ? 0 : tier === 'low' ? 6 : 16,
-    windAnim: !saver, bloom: !saver && tier !== 'low',
-    dpr: (tier === 'high' ? [1, 2] : tier === 'medium' ? [1, 1.5] : [0.75, 1]) as [number, number],
+    // sis perdeleri ve huzmeler saydam, ekranı kaplayan katmanlardır (aşırı çizim): sayıları performans için düşük tutulur
+    sheets: saver ? 0 : tier === 'high' ? 14 : tier === 'medium' ? 8 : 4,
+    shafts: saver ? 0 : tier === 'low' ? 0 : tier === 'medium' ? 4 : 8,
+    windAnim: !saver, bloom: !saver && tier === 'high',
+    dpr: (tier === 'high' ? [1, 1.5] : tier === 'medium' ? [1, 1.25] : [0.75, 1]) as [number, number],
   };
 }
 export type FogPlan = ReturnType<typeof fogPlan>;

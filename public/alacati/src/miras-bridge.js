@@ -12,7 +12,8 @@ if(MU)setTimeout(()=>{
     extra:[{icon:'map',label:'Gezi atlası',run:()=>$('#mapButton').click()},{icon:'search',label:'Defter ve görevler',run:()=>dispatchEvent(new KeyboardEvent('keydown',{code:'KeyJ',key:'j'}))}],
     onClose:()=>{if(!menu.hidden)$('#start').click();},onRestart:()=>{location.reload();}});
   function screen(){
-    const m=menu.hidden?'play':(started?'pause':'start');
+    const mapOpen=$('#map')&&!$('#map').hidden;
+    const m=mapOpen?'map':menu.hidden?'play':(started?'pause':'start');
     if(m===last)return;last=m;if(m==='play')started=true;
     if(m==='start')MU.start({kicker:'İzmir · Çeşme · Alaçatı',title:'Alaçatı — Altın Saatte Keşif',html:'<p>Taş sokaklarda yavaşla, sokağı dinle. Kişilerle tanış, dükkânları keşfet, sofraya otur ve kendi gezi defterini yaz.</p>',controls:help,note:'Alaçatı’dan esinlenen özgün bir keşif alanıdır; kurgusal mahalle ve karakterler, merkez–kıyı mesafeleri oyun için kısaltılmıştır.',cta:'Geziye başla',icon:MU.icons.play,onStart:()=>$('#start').click()});
     else MU.closeStart();
@@ -20,7 +21,7 @@ if(MU)setTimeout(()=>{
     skin();
   }
   function hud(){
-    if(!menu.hidden){MU.objective(null);MU.prompt(null);return;}
+    if(!menu.hidden||($('#map')&&!$('#map').hidden)){MU.objective(null);MU.prompt(null);return;}
     const q=$('#quest-summary'),r=$('#route-indicator'),loc=$('#location')?.textContent||'',i=$('#interact');
     const quest=q&&!q.hidden&&q.textContent.trim()?q.textContent.trim().slice(0,90):'';
     MU.objective(quest?{label:quest,sub:loc}:{label:loc});

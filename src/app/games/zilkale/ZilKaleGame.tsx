@@ -209,7 +209,7 @@ function FogSheets({ count }: { count: number }) {
   const o = useMemo(() => new THREE.Object3D(), []);
   useFrame(({ camera, clock }) => {
     const m = ref.current; if (!m) return; const t = clock.elapsedTime, w = wind(t), cx = camera.position.x, cz = camera.position.z;
-    mat.opacity = THREE.MathUtils.clamp(live.sigma / BASE_DENSITY, 0, 1.1) * 0.42;
+    mat.opacity = THREE.MathUtils.clamp(live.sigma / BASE_DENSITY, 0, 1.1) * 0.34;
     seeds.forEach((q, i) => {
       const wrap = (v: number, c: number) => c + ((((v - c + 70) % 140) + 140) % 140) - 70;
       const x = wrap(q.x + w.dir[0] * t * 1.6 * q.k, cx), z = wrap(q.z + w.dir[1] * t * 1.6 * q.k, cz);
