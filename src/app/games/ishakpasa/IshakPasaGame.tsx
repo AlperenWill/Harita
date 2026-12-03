@@ -5,6 +5,7 @@
  * (kendiliğinden açılmaz): 3×3 parçayı dokunarak çevir, motifi tamamla. Tamamlanan motif saraydaki panoya oturur ve bilgi kartı açılır.
  * KAMERA: birinci şahıs, rotaya kilitli (Troya, Ani ile aynı şema). Bulmaca açıkken yürüme durur.
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -64,7 +65,7 @@ function Game({ onExit }: { onExit: () => void }) {
       {S.puzzle && <PuzzlePanel stop={S.puzzle} tiles={S.tiles} onTap={tap} onLeave={() => S.set({ puzzle: null })} />}
       {S.started && !S.puzzle && !S.card && S.near && !S.done.includes(S.near.id) && <InteractPrompt icon={<Puzzle size={18} />} label={`Onar: ${S.near.name}`} onClick={() => S.set({ puzzle: S.near })} />}
       {S.started && !S.puzzle && !S.card && <Hint>Dikey sürükle: yürü · yatay: bak · çift dokun: sonraki durak<span className="hidden [@media(pointer:fine)]:inline"> · WASD: bakılan yöne yürü · fareyle sürükle: bak</span></Hint>}
-      {S.card && !S.listOpen && <InfoCard kicker={`Nakış ${S.done.indexOf(S.card.id) + 1} / ${STOPS.length} · ${S.card.motifName}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} />}
+      {S.card && !S.listOpen && <InfoCard kicker={`Nakış ${S.done.indexOf(S.card.id) + 1} / ${STOPS.length} · ${S.card.motifName}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} />}
       {!S.started && <TitleCard kicker="Ağrı · Doğubayazıt · 18. yüzyıl" title="İshak Paşa Sarayı: Taşın Nakışı" note="Plan stilizedir; motifler saraydaki süslemelerden esinlenilmiş temsilî çizimlerdir." cta="Taç kapıdan gir" onExit={onExit} controls={CONTROLS} icon={<Puzzle size={18} />} onStart={() => { audio.unlock(); S.set({ started: true }); }}>
         <p>Ağrı Dağı’na bakan sarayın avlularını gez. Her durakta yüzyıllar içinde aşınmış bir taş süsleme var: parçalara dokunarak çevir, motifi tamamla, panoyu yerine oturt.</p></TitleCard>}
       {S.started && S.done.length === STOPS.length && !S.endShown && !S.card && <EndCard kicker="Bütün nakışlar tamam" title="Saray yeniden süslendi" text="Taç kapıdan terasa kadar altı süsleme panosunu tamamladın. Sarayda Osmanlı, Selçuklu ve İran ustalarının izleri yan yana durur." onStay={() => S.set({ endShown: true })} onExit={onExit} onRestart={restart} />}

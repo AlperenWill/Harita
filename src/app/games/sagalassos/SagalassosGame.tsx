@@ -5,6 +5,7 @@
  * dağdaki kent, Hadrian Çeşmesi, Antoninler Çeşmesi, Heroon, dans eden kızlar frizi, Bouleuterion, kazı ve koruma.
  * Yaklaşınca yalnızca "İncele: … E" istemi çıkar; kart E ile açılır. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -101,7 +102,7 @@ export default function SagalassosGame({ onExit }: { onExit: () => void }) {
           {!S.card && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · parıltılı ayrıntıya yaklaş, E ile incele<span className="hidden [@media(pointer:fine)]:inline"> · fareyle sürükle: bak · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Burdur · Ağlasun · Akdağ eteği" title="Dağdaki Kent"
           intro={<>1500 metre yükseklikteki Roma kentinde agoradan agoraya dolaş; akan Antoninler Çeşmesi'ni, dans eden kızlar frizini ve Bouleuterion'u keşfet: <b>7 ayrıntıyı</b> bul ve incele.</>}
           controls={CONTROLS} note="Terasların boyutu, yapıların yeri ve ölçüleri, kabartma görüntüleri temsilîdir." cta="Kente gir" ctaIcon={<Footprints size={18} />}

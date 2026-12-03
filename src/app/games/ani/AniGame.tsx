@@ -6,6 +6,7 @@
  * MEKANİK: her noktada "Vizörü aç (E)" çıkar (kendiliğinden açılmaz); vizörde yapıyı ekranın ortasına (yatay yön) alınca deklanşör yanar, çekince albüme girer ve kart açılır.
  * KAMERA: birinci şahıs, rotaya kilitli (Troya, Efes ile aynı şema).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -63,7 +64,7 @@ function Game({ onExit }: { onExit: () => void }) {
       {pending && S.vf && <Viewfinder name={S.near!.name} framed={S.framed} onShoot={shoot} />}
       {S.flash > 0 && <Flash key={S.flash} />}
       {S.started && !pending && !S.card && <Hint>Dikey sürükle: yürü · yatay: bak · çift dokun: sonraki durak<span className="hidden [@media(pointer:fine)]:inline"> · WASD: bakılan yöne yürü · fareyle sürükle: bak · Boşluk: çek</span></Hint>}
-      {S.card && !S.albumOpen && <InfoCard kicker={`Fotoğraf ${S.album.indexOf(S.card.id) + 1} / ${SHOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} />}
+      {S.card && !S.albumOpen && <InfoCard kicker={`Fotoğraf ${S.album.indexOf(S.card.id) + 1} / ${SHOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} />}
       {!S.started && <TitleCard kicker="Kars · Arpaçay kıyısı · UNESCO Dünya Mirası" title="Ani: Bin Bir Kilise Kenti" note="Plan stilizedir; yapılar ve kanyonlar ölçekli değildir." cta="Surlardan gir" icon={<Camera size={18} />} onExit={onExit} controls={CONTROLS} onStart={() => { audio.unlock(); S.set({ started: true }); }}>
         <p>İki kanyonun arasındaki platoda kurulmuş Ortaçağ başkenti Ani’yi belgeleme ekibinin fotoğrafçısı olarak gez. Her yapının yanında vizör açılır: yapıyı ortala, deklanşöre bas, albümü doldur.</p></TitleCard>}
       {S.started && S.album.length === SHOTS.length && !S.endShown && !S.card && <EndCard kicker="Belge albümü tamam" title="Ani kayda geçti" text="Surlardan Kız Kalesi’ne kadar kentin altı yapısını belgeledin. Ani’de bunlardan çok daha fazlası var: ‘bin bir kilise’ deyişi abartılı olsa da kentte onlarca yapı kalıntısı durur." onStay={() => S.set({ endShown: true })} onExit={onExit} onRestart={restart} />}

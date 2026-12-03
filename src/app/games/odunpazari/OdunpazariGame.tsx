@@ -4,6 +4,7 @@
  * Oyuncu güney başından yokuşa çıkan dar sokakta yürür; cumbalı konakları, ahşap ve kerpiç yapımı, restorasyonu ve geçici listesi
  * anlatan 5 durağı keşfeder. Yaklaşınca yalnızca "İncele: … E" istemi çıkar; kart E ile açılır. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -112,7 +113,7 @@ export default function OdunpazariGame({ onExit }: { onExit: () => void }) {
           {!S.card && !(S.nearLot && S.step < BUILD_STEPS.length) && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · E ile incele · iskeleli boş parselde konağı adım adım kur<span className="hidden [@media(pointer:fine)]:inline"> · fareyle sürükle: bak · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.id === 'konak' ? S.card.kicker : `${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={S.card.id === 'konak' ? S.card.kicker : `${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Eskişehir · Odunpazarı · 19. yüzyıl" title="Cumbalı Sokak"
           intro={<>Yokuşun başından dar sokağa gir; cumbalı konakları, ahşap ve kerpiç yapımı, restorasyonu ve UNESCO geçici listesini keşfet: <b>5 ayrıntıyı</b> incele. Sokağın ortasındaki iskeleli boş parselde bir konağı <b>adım adım kur</b>: taş zemin kat, ahşap iskelet, kerpiç, sıva, cumba ve çatı.</>}
           controls={CONTROLS} note="Ev sayısı, renkler ve cumba biçimleri temsilîdir." cta="Sokağa gir" ctaIcon={<Footprints size={18} />}

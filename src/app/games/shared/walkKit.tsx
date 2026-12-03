@@ -3,6 +3,7 @@
  * Troya / Efes / Pamukkale ile aynı sözleşme: ?q=low|medium|high, ?debug, tr-TR sesli okuma, WebGL yoksa Vikipedi fotoğraflı yedek.
  * Dokunmatik: dikey sürükleme yürütür, yatay sürükleme bakar. Masaüstü: W/S yürü, tıkla ve fareyle bak (imleç kilidi, Esc bırakır).
  */
+import type { Photo } from './photo';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, MapPin, RotateCcw, Undo2, X } from 'lucide-react';
@@ -112,8 +113,8 @@ export { Hud, HudTheme, Objective, GameMenu, Controls, InteractPrompt } from './
 export function TopBar({ onExit, objective, menu }: { onExit: () => void; objective?: ReactNode; menu?: ReactNode }) {
   return <TopRow onExit={onExit} objective={objective} right={menu} />;
 }
-export function InfoCard({ kicker, title, text, source, onClose, onListen }: { kicker: string; title: string; text: string; source: Source; onClose: () => void; onListen?: () => void }) {
-  return <InfoSheet kicker={kicker} title={title} text={text} source={source} onClose={onClose} onListen={onListen} />;
+export function InfoCard({ kicker, title, text, source, photo, onClose, onListen }: { kicker: string; title: string; text: string; source: Source; photo?: Photo; onClose: () => void; onListen?: () => void }) {
+  return <InfoSheet kicker={kicker} title={title} text={text} source={source} photo={photo} onClose={onClose} onListen={onListen} />;
 }
 export function TitleCard({ kicker, title, children, note, cta, icon, onStart, onExit, controls = [] }: { kicker: string; title: string; children: ReactNode; note: string; cta: string; icon: ReactNode; onStart: () => void; onExit?: () => void; controls?: { icon: ReactNode; text: ReactNode }[] }) {
   return <StartSheet kicker={kicker} title={title} intro={children} controls={controls} note={note} cta={cta} ctaIcon={icon} onStart={onStart} onExit={onExit} />;

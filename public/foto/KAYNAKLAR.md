@@ -69,3 +69,83 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `sumela/fresk.jpg` | [Fresco of Sumela-3.JPG](https://commons.wikimedia.org/wiki/File:Fresco_of_Sumela-3.JPG) | Jaba1977 | Attribution |
 | `sumela/terk.jpg` | [Sumela (22 August 1993) 6 (39904585963).jpg](https://commons.wikimedia.org/wiki/File:Sumela_(22_August_1993)_6_(39904585963).jpg) | Carl Campbell from Querétaro, Mexico | CC BY-SA 2.0 |
 | `sumela/restorasyon.jpg` | [Sumela Monastery 04.jpg](https://commons.wikimedia.org/wiki/File:Sumela_Monastery_04.jpg) | BSRF | CC BY-SA 4.0 |
+
+## Topkapı Sarayı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `topkapi/babihumayun.jpg` | [Bab-ı Hümayun (2).jpg](https://commons.wikimedia.org/wiki/File:Bab-%C4%B1_H%C3%BCmayun_(2).jpg) | Canercangul | CC BY-SA 4.0 |
+| `topkapi/adalet.jpg` | [Tower of Justice Topkapı.jpg](https://commons.wikimedia.org/wiki/File:Tower_of_Justice_Topkap%C4%B1.jpg) | Joseolgon | CC BY 4.0 |
+| `topkapi/mutfak.jpg` | [Palace kitchens Topkapi 2007 022.jpg](https://commons.wikimedia.org/wiki/File:Palace_kitchens_Topkapi_2007_022.jpg) | Gryffindor | Public domain |
+| `topkapi/arz.jpg` | [The exterior of the Audience Chamber (the Chamber of Petitions; Arz Odası). Topkapi Palace, Istanbul, Turkey.jpg](https://commons.wikimedia.org/wiki/File:The_exterior_of_the_Audience_Chamber_(the_Chamber_of_Petitions;_Arz_Odas%C4%B1)._Topkapi_Palace,_Istanbul,_Turkey.jpg) | Osama Shukir Muhammed Amin FRCP(Glasg) | CC BY-SA 4.0 |
+| `topkapi/kasikci.jpg` | [Spoonmaker's Diamond4, Topkapi Palace, Istanbul 2023.jpg](https://commons.wikimedia.org/wiki/File:Spoonmaker%27s_Diamond4,_Topkapi_Palace,_Istanbul_2023.jpg) | Karakalem | CC BY 4.0 |
+| `topkapi/hancer.jpg` | [Topkapı Dagger.jpg](https://commons.wikimedia.org/wiki/File:Topkap%C4%B1_Dagger.jpg) | Joseolgon | CC BY 4.0 |
+| `topkapi/kafes.jpg` | [Imperial Council Hall Topkapi 2007 005.jpg](https://commons.wikimedia.org/wiki/File:Imperial_Council_Hall_Topkapi_2007_005.jpg) | Gryffindor | Public domain |
+| `topkapi/cini.jpg` | [Harem (Topkapi Palace) - 2014.10.23 (45).JPG](https://commons.wikimedia.org/wiki/File:Harem_(Topkapi_Palace)_-_2014.10.23_(45).JPG) | Derzsi Elekes Andor | CC BY-SA 4.0 |
+| `topkapi/kurna.jpg` | [Hunkar ve Valide Hamamlari Harem Topkapi 2007 08.JPG](https://commons.wikimedia.org/wiki/File:Hunkar_ve_Valide_Hamamlari_Harem_Topkapi_2007_08.JPG) | Gryffindor | Public domain |
+
+## Pamukkale ve Hierapolis
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `pamukkale/traverten.jpg` | [The travertine terraces of Pamukkale 4.jpg](https://commons.wikimedia.org/wiki/File:The_travertine_terraces_of_Pamukkale_4.jpg) | Slyronit | CC BY-SA 4.0 |
+| `pamukkale/antik-havuz.jpg` | [Cleopatra Antique pool (15688240214).jpg](https://commons.wikimedia.org/wiki/File:Cleopatra_Antique_pool_(15688240214).jpg) | shankar s. from Dubai, united arab emirates | CC BY 2.0 |
+| `pamukkale/tiyatro.jpg` | [The Roman theatre, built in the 2nd century AD under Hadrian on the ruins of an earlier theatre, later renovated under Septimius Severus, Hierapolis, Turkey - 17033619498.jpg](https://commons.wikimedia.org/wiki/File:The_Roman_theatre,_built_in_the_2nd_century_AD_under_Hadrian_on_the_ruins_of_an_earlier_theatre,_later_renovated_under_Septimius_Severus,_Hierapolis,_Turkey_-_17033619498.jpg) | Carole Raddato | CC BY-SA 2.0 |
+| `pamukkale/nekropol.jpg` | [Necropolis of Hierapolis 03.jpg](https://commons.wikimedia.org/wiki/File:Necropolis_of_Hierapolis_03.jpg) | Bernard Gagnon | CC BY-SA 3.0 |
+
+## Sagalassos
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `sagalassos/dag.jpg` | [Sagalassos City Mansions in 2012 2504.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_City_Mansions_in_2012_2504.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/hadrian.jpg` | [Sagalassos Hadrianic Nymphaeum in 2012 2761.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_Hadrianic_Nymphaeum_in_2012_2761.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/antonin.jpg` | [Sagalassos Antonine Fountain in 2012 2684.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_Antonine_Fountain_in_2012_2684.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/heroon.jpg` | [Sagalassos Northwestern heroon complete in 2012 2658.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_Northwestern_heroon_complete_in_2012_2658.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/dansci.jpg` | [Burdur Museum Sagalassos Dancing girls 3072.jpg](https://commons.wikimedia.org/wiki/File:Burdur_Museum_Sagalassos_Dancing_girls_3072.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/boule.jpg` | [Sagalassos Bouleuterion in 2012 2666.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_Bouleuterion_in_2012_2666.jpg) | Dosseman | CC BY-SA 4.0 |
+| `sagalassos/kazi.jpg` | [Sagalassos City Mansions in 2012 2487.jpg](https://commons.wikimedia.org/wiki/File:Sagalassos_City_Mansions_in_2012_2487.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Hattuşa
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `hattusa/kral.jpg` | [King's Gate, Hattusa.jpg](https://commons.wikimedia.org/wiki/File:King%27s_Gate,_Hattusa.jpg) | Bernard Gagnon | CC BY-SA 3.0 |
+| `hattusa/alay.jpg` | [Yazilikaya.12gods.jpg](https://commons.wikimedia.org/wiki/File:Yazilikaya.12gods.jpg) | User:China Crisis | CC BY-SA 2.5 |
+
+## İshak Paşa Sarayı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `ishakpasa/selamlik.jpg` | [Doğubayazıt Ishak Pasha Palace Large room in selamlık in 2012 5236.jpg](https://commons.wikimedia.org/wiki/File:Do%C4%9Fubayaz%C4%B1t_Ishak_Pasha_Palace_Large_room_in_selaml%C4%B1k_in_2012_5236.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ishakpasa/cami.jpg` | [Doğubayazıt Ishak Pasha Palace upper exterior of mosque in 1998 108b.jpg](https://commons.wikimedia.org/wiki/File:Do%C4%9Fubayaz%C4%B1t_Ishak_Pasha_Palace_upper_exterior_of_mosque_in_1998_108b.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ishakpasa/teras.jpg` | [Doğubayazıt Hill east of Ishak Pasha Palace View of palace and town in 1998 rescan 304.jpg](https://commons.wikimedia.org/wiki/File:Do%C4%9Fubayaz%C4%B1t_Hill_east_of_Ishak_Pasha_Palace_View_of_palace_and_town_in_1998_rescan_304.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ishakpasa/harem.jpg` | [Doğubayazıt Ishak Pasha Palace Harem salon (muayede salonu) West entrance in 1998 173.jpg](https://commons.wikimedia.org/wiki/File:Do%C4%9Fubayaz%C4%B1t_Ishak_Pasha_Palace_Harem_salon_(muayede_salonu)_West_entrance_in_1998_173.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ishakpasa/turbe.jpg` | [Doğubayazıt Ishak Pasha Inside the mausoleum 1998 187.jpg](https://commons.wikimedia.org/wiki/File:Do%C4%9Fubayaz%C4%B1t_Ishak_Pasha_Inside_the_mausoleum_1998_187.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Ani Ören Yeri
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `ani/surlar.jpg` | [City Walls, North Ramparts, Main Gate, Lion Relief, Ani, Turkey.jpg](https://commons.wikimedia.org/wiki/File:City_Walls,_North_Ramparts,_Main_Gate,_Lion_Relief,_Ani,_Turkey.jpg) | tobeytravels | CC BY-SA 4.0 |
+| `ani/katedral.jpg` | [The Cathedral of Ani.jpg](https://commons.wikimedia.org/wiki/File:The_Cathedral_of_Ani.jpg) | Antonio | CC BY 2.0 |
+| `ani/menucehr.jpg` | [Ani Mosque of Manuchihr from northeast 3570.jpg](https://commons.wikimedia.org/wiki/File:Ani_Mosque_of_Manuchihr_from_northeast_3570.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ani/tigran.jpg` | [20110419 Saint Gregory (Tigran Honents) Ani Turkey.jpg](https://commons.wikimedia.org/wiki/File:20110419_Saint_Gregory_(Tigran_Honents)_Ani_Turkey.jpg) | Ggia | CC BY-SA 3.0 |
+| `ani/kopru.jpg` | [20110419 bridge Akhurian River East view Ani Turkey.jpg](https://commons.wikimedia.org/wiki/File:20110419_bridge_Akhurian_River_East_view_Ani_Turkey.jpg) | Ggia | CC BY-SA 3.0 |
+
+## Zeugma Mozaik Müzesi
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `zeugma/mozaik.jpg` | [Gaziantep Zeugma Museum Achilles mosaic 7012.jpg](https://commons.wikimedia.org/wiki/File:Gaziantep_Zeugma_Museum_Achilles_mosaic_7012.jpg) | Dosseman | CC BY-SA 4.0 |
+| `zeugma/bina.jpg` | [Gaziantep Zeugma museum Exterior in 2019 4154.jpg](https://commons.wikimedia.org/wiki/File:Gaziantep_Zeugma_museum_Exterior_in_2019_4154.jpg) | Dosseman | CC BY-SA 4.0 |
+| `zeugma/cingene.jpg` | [Gaziantep Zeugma Museum Gypsy mosaic 7066.jpg](https://commons.wikimedia.org/wiki/File:Gaziantep_Zeugma_Museum_Gypsy_mosaic_7066.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Odunpazarı Evleri
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `odunpazari/sokak.jpg` | [Odunpazarı, Eskişehir, Turkey 13.jpg](https://commons.wikimedia.org/wiki/File:Odunpazar%C4%B1,_Eski%C5%9Fehir,_Turkey_13.jpg) | Murat Özsoy 1958 | CC BY-SA 4.0 |
+| `odunpazari/restorasyon.jpg` | [Eskisehir Odunpazarı tour in 2018 8493.jpg](https://commons.wikimedia.org/wiki/File:Eskisehir_Odunpazar%C4%B1_tour_in_2018_8493.jpg) | Dosseman | CC BY-SA 4.0 |
+| `odunpazari/cumba.jpg` | [Eskisehir Odunpazarı tour in 2018 8597.jpg](https://commons.wikimedia.org/wiki/File:Eskisehir_Odunpazar%C4%B1_tour_in_2018_8597.jpg) | Dosseman | CC BY-SA 4.0 |
+| `odunpazari/hatil.jpg` | [Traditional Odunpazarı houses, Eskişehir.jpg](https://commons.wikimedia.org/wiki/File:Traditional_Odunpazar%C4%B1_houses,_Eski%C5%9Fehir.jpg) | Serragok | CC BY-SA 4.0 |
+| `odunpazari/unesco.jpg` | [Eskisehir Odunpazarı tour in 2018 8602.jpg](https://commons.wikimedia.org/wiki/File:Eskisehir_Odunpazar%C4%B1_tour_in_2018_8602.jpg) | Dosseman | CC BY-SA 4.0 |

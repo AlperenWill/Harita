@@ -7,6 +7,7 @@
  * KAMERA: birinci şahıs, rotaya kilitli (W/S ya da dikey sürükleme), bakış serbest (Efes ve Zil Kale ile aynı şema).
  * Öteki oyunlarla tutarlılık: ?q=, ?debug (__pamuk), tr-TR sesli okuma, WebGL yoksa Vikipedi fotoğraflı yedek.
  */
+import { PHOTOS } from './photos';
 import { freePos, walkFree } from '../shared/route';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -176,7 +177,7 @@ function Controller() {
 
 /* ---------- arayüz ---------- */
 function Card({ s, onClose }: { s: Spot; onClose: () => void }) {
-  return <InfoSheet kicker={`Pamukkale · Hierapolis`} title={s.name} text={s.text} source={s.source} onClose={onClose} />;
+  return <InfoSheet kicker={`Pamukkale · Hierapolis`} title={s.name} photo={PHOTOS[s.id]} text={s.text} source={s.source} onClose={onClose} />;
 }
 const THEME = { accent: '#2a9bb0' };
 const CONTROLS = [
