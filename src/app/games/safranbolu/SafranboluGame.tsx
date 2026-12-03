@@ -5,6 +5,7 @@
  * kattaki sofaya, oradan harem ve selamlık odalarına geçer. Haremdeki dönme dolapta selamlıktaki misafirlerin istediği ikramı raflara
  * koyup dolabı çevirir (3 tur). 7 ayrıntı + dolap. Yürüme iki katlıdır (live.up).
  */
+import { PHOTOS } from './photos';
 import { SceneFog } from '../shared/SceneFog';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -114,7 +115,7 @@ export default function SafranboluGame({ onExit }: { onExit: () => void }) {
           {!S.card && !S.dolap && !(S.atDolap && !S.dolapDone) && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && !S.dolap && <Hint>Cinci Hanı meydanın kuzeyinde · yokuş sokağın ucunda Kaymakamlar Evi · merdivenle üst kata, haremdeki dönme dolaba</Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
+        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
         {!S.started && <StartSheet kicker="Karabük · Safranbolu" title="Dönme Dolap"
           intro={<>Çarşıdan <b>Cinci Hanı</b>'nın avlusuna gir, çıkmalı evlerin arasındaki yokuştan <b>Kaymakamlar Evi</b>'ne çık. Üst katta haremden <b>dönme dolapla</b> selamlıktaki misafirlere istedikleri ikramı gönder.</>}
           controls={CONTROLS} note="Evlerin, hanın ve konağın ölçüleri ve oda düzeni temsilîdir." cta="Çarşıya çık" ctaIcon={<Footprints size={18} />}

@@ -9,6 +9,7 @@
  * Öteki oyunlarla tutarlılık: ?q=, ?debug (__balon), pil tasarrufu, tr-TR sesli okuma, WebGL yoksa Vikipedi fotoğraflı yedek.
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PHOTOS } from './photos';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor, Sky } from '@react-three/drei';
@@ -103,7 +104,7 @@ function Game({ onExit }: { onExit: () => void }) {
           </ActionDock>}
           {!S.card && <Hint>Alevi basılı tut: yüksel · ok: alçal · sürükle: etrafa bak<span className="hidden [@media(pointer:fine)]:inline"> · W/Boşluk · S · fareyle sürükle: bak · E: incele</span></Hint>}
         </>}
-        {S.card && <InfoSheet kicker={`Kapadokya · ${S.seen.indexOf(S.card.id) + 1}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => audio.speak(`${S.card!.name}. ${S.card!.text}`)} />}
+        {S.card && <InfoSheet kicker={`Kapadokya · ${S.seen.indexOf(S.card.id) + 1}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} photo={PHOTOS[S.card.id]} onClose={close} onListen={() => audio.speak(`${S.card!.name}. ${S.card!.text}`)} />}
         {!S.started && <StartSheet kicker="Nevşehir · Göreme · UNESCO Dünya Mirası" title="Gün Doğumunda Balon"
           intro={<>Balonun dümeni yok: brülörle yüksel, kapakla alçal. Her yükseklikte rüzgâr başka yöne eser. Doğru katmanı yakala, beş noktanın üstünden geç.</>}
           controls={CONTROLS} note="Arazi stilizedir, mesafeler kısaltılmıştır. Rüzgâr katmanları oyun için basitleştirilmiştir." cta="Havalan" ctaIcon={<Flame size={18} />} onStart={start} onExit={onExit} />}

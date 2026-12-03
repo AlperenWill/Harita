@@ -8,6 +8,7 @@
  * Kalite: ReflectionOptimizer.reflectionPlan (düzlemsel yansıma / ortam küpü, transmission, kristal sayısı, LOD); kare hızı düşerse kademe iner.
  * Şanlıurfa ve öteki oyunlarla tutarlılık: aynı cihaz profili, ?q= / ?debug, pil tasarrufu, sesli okuma, WebGL yoksa fotoğraf yedeği.
  */
+import { PHOTOS } from './photos';
 import { freePos, freeStep, inputDir } from '../shared/route';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -197,7 +198,7 @@ function Controller() {
 
 /* ---------- arayüz ---------- */
 function Card({ k, onClose }: { k: Sparkle; onClose: () => void }) {
-  return <InfoSheet kicker={`${k.matLabel}`} title={k.name} text={k.text} source={k.source} onClose={onClose} />;
+  return <InfoSheet kicker={`${k.matLabel}`} title={k.name} photo={PHOTOS[k.id]} text={k.text} source={k.source} onClose={onClose} />;
 }
 const THEME = { accent: '#b98b2e' };
 const CONTROLS = [

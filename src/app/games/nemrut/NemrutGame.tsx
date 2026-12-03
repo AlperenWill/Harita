@@ -8,6 +8,8 @@
  * ışınları DynamicLightingSystem.atmosphere(saat) çıktısından beslenir.
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { photoFor } from './photos';
+import { PhotoFigure } from '../shared/hud/Hud';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Sky } from '@react-three/drei';
@@ -304,6 +306,7 @@ function Card({ th, onClose, onPlace, onPuzzle }: { th: Thing; onClose: () => vo
           <div><p className="text-xs font-semibold uppercase tracking-wider text-amber-700">{th.terrace ? AREA_LABEL[th.terrace] : 'Nemrut Dağı'}</p><h2 className="text-xl font-bold">{th.name}</h2></div>
           <button onClick={onClose} className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/5" aria-label="Kapat"><X size={18} /></button>
         </div>
+        {photoFor(th) && <PhotoFigure photo={photoFor(th)!} />}
         <p className="mt-2 text-sm leading-relaxed text-slate-700">{th.text}</p>
         {needs && th.terrace === 'dogu' && (solved
           ? <p className="mt-3 rounded-lg bg-amber-100 p-2 text-sm font-semibold text-amber-900"><Check size={14} className="-mt-0.5 mr-1 inline" />Pers adı yerine konuldu.</p>

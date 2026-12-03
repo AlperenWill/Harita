@@ -5,6 +5,7 @@
  * Mezarların ters U galerilerinde dolaşır, tünelle batıdaki mezarlara geçer. Terasın doğusundaki yarım bırakılmış nişte galeriyi
  * yukarıdan aşağıya oyarak mezar bloğunu ana kayadan ayırır (bloğa vurmak çatlak açar). 7 ayrıntı + oyma.
  */
+import { PHOTOS } from './photos';
 import { SceneFog } from '../shared/SceneFog';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -114,7 +115,7 @@ export default function AmasyaGame({ onExit }: { onExit: () => void }) {
           {!S.card && !S.carving && !(S.atWork && !S.workDone) && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && !S.carving && <Hint>Köprüden karşıya geç · sokağın doğusundaki kaya merdiveninden mezar terasına çık · terasın doğusundaki yarım nişte E</Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
+        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
         {!S.started && <StartSheet kicker="Amasya · Yeşilırmak kıyısı" title="Kayadan Ayır"
           intro={<>Yeşilırmak'ın karşı kıyısında <b>Yalıboyu evleri</b>, arkalarındaki kayalıkta <b>Pontus kral mezarları</b>. Köprüden geç, kaya merdiveninden mezar terasına çık, galerilerde dolaş. Terasın ucundaki <b>yarım bırakılmış nişte</b> mezar bloğunu kayadan ayır.</>}
           controls={CONTROLS} note="Terasın yüksekliği, mezarların yerleşimi ve evlerin görünüşü temsilîdir." cta="Kıyıya çık" ctaIcon={<Footprints size={18} />}

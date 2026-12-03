@@ -5,6 +5,7 @@
  * müze binası, Zeugma kenti, mozaik zemin, "Çingene Kız" mozaiği, kaçırılan parçalar.
  * Yaklaşınca yalnızca "İncele: … E" istemi çıkar; kart E ile açılır. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -112,7 +113,7 @@ export default function ZeugmaGame({ onExit }: { onExit: () => void }) {
           {!S.card && !S.puzzle && !(S.nearTable && !S.restored) && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · E ile incele · salonun batısındaki restorasyon masasında panoyu onar<span className="hidden [@media(pointer:fine)]:inline"> · fareyle sürükle: bak · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.id === 'onarim' ? S.card.kicker : `${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={S.card.id === 'onarim' ? S.card.kicker : `${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Gaziantep · Zeugma · MÖ–MS · 2011" title="Mozaiklerin Evi"
           intro={<>Meydandan müzenin girişine yürü; holden mozaik salonuna geç, karanlık salonda <b>Çingene Kız</b> mozaiğine bak: <b>5 ayrıntıyı</b> bul ve incele. Salonun batısındaki <b>restorasyon masasında</b> dokuz parçayı döndürüp mozaik panoyu onar.</>}
           controls={CONTROLS} note="Bina biçimi, salon düzeni, mozaik desenleri ve karanlık salondaki portre temsilîdir; gerçek eserlerin kopyası değildir." cta="Müzeye yürü" ctaIcon={<Footprints size={18} />}

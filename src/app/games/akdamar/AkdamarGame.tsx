@@ -7,6 +7,7 @@
  *   kabartmayı bul ve dokun. Doğru sahne bilgi kartını açar; yanlışta hangi sahneye dokunduğun söylenir.
  * Öteki oyunlarla tutarlılık: ?q=, ?debug (__akdamar), tr-TR sesli okuma (rehber kadın sesi), WebGL yoksa Vikipedi yedeği.
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -78,7 +79,7 @@ function Game({ onExit }: { onExit: () => void }) {
       {S.phase === 'island' && !S.card && !S.listOpen && <Hint>{S.wrong ?? <>Yatay sürükle: kilisenin çevresinde dön · dikey: yaklaş · kabartmaya dokun<span className="hidden [@media(pointer:fine)]:inline"> · tekerlek: yaklaş</span></>}</Hint>}
       {S.phase === 'island' && !S.listOpen && !S.card && <NavRail onNext={() => orbitBy(Math.PI / 2)} onPrev={() => orbitBy(-Math.PI / 2)} onTurn={() => orbitBy(Math.PI)} onList={() => S.set({ listOpen: true, card: null })} nextDisabled={false} prevDisabled={false} listLabel="Kabartma listesi" />}
       {S.listOpen && <StopList title="Kabartmalar" items={TARGETS.map((x) => ({ id: x.id, name: S.found.includes(x.id) ? x.name : x.clue, done: S.found.includes(x.id) }))} doneLabel="Bulundu" todoLabel="Henüz bulunmadı · Git: o cepheye döner (ipucu)" onGo={goRelief} onRead={(i) => { const x = TARGETS[i]; S.set({ listOpen: false, card: x }); audio.speak(`${x.name}. ${x.text}`); }} onRestart={restart} onClose={() => S.set({ listOpen: false })} />}
-      {S.card && !S.listOpen && <InfoCard kicker={`Kabartma ${S.found.indexOf(S.card.id) + 1} / ${TARGETS.length}`} title={S.card.name} text={S.card.text} source={{ title: 'Wikipedia — Akdamar Kilisesi', url: 'https://tr.wikipedia.org/wiki/Akdamar_Kilisesi' }} onClose={close} />}
+      {S.card && !S.listOpen && <InfoCard kicker={`Kabartma ${S.found.indexOf(S.card.id) + 1} / ${TARGETS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={{ title: 'Wikipedia — Akdamar Kilisesi', url: 'https://tr.wikipedia.org/wiki/Akdamar_Kilisesi' }} onClose={close} />}
       {S.phase === 'title' && <TitleCard kicker="Van · Gevaş · Van Gölü" title="Akdamar: Taştaki Hikâyeler" note="Mesafeler kısaltılmıştır; kabartmalar gerçeklerinden esinlenilmiş sade çizimlerdir." cta="Tekneye bin" onExit={onExit} controls={CONTROLS} icon={<Ship size={18} />} onStart={() => { audio.unlock(); S.set({ phase: 'boat' }); }}>
         <p>Van Gölü’ndeki Akdamar Adası’na tekneyle geç. 10. yüzyıldan kalma kilisenin dış duvarları taşa oyulmuş hikâyelerle kaplıdır: ipuçlarını izle, doğru kabartmayı bul.</p></TitleCard>}
       {S.phase === 'island' && S.found.length === TARGETS.length && !S.endShown && !S.card && <EndCard kicker="Hikâye kuşağı tamam" title="Taştaki hikâyeleri okudun" text="Kral Gagik’ten Yunus’a, asma kuşağına kadar beş sahneyi buldun. Kilise 2005–2007’deki restorasyondan sonra müze olarak açıldı." onStay={() => S.set({ endShown: true })} onExit={onExit} onRestart={restart} />}

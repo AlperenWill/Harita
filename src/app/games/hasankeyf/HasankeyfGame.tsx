@@ -6,6 +6,7 @@
  *    artar, dolunca platform durur; yoldan çıkılmaz. Kültür Park'taki temele varınca türbe yerine konur.
  * 3) Baraj: parkta E → göl yükselir; aşağı kent ve köprü ayakları su altında kalır.
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -141,7 +142,7 @@ export default function HasankeyfGame({ onExit }: { onExit: () => void }) {
           {!S.card && S.phase !== 'drive' && S.phase !== 'placed' && !(S.phase === 'walk' && S.atDrive) && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>{S.phase === 'drive' ? 'İleri/geri ve sağa/sola: joystick ya da WASD · yokuşta yavaş git · yoldan çıkma' : S.phase !== 'walk' ? 'Parkta dolaş · aşağıda Dicle vadisine bak · parıltılı ayrıntıda E' : <>Joystick ya da WASD ile yürü · parıltılı ayrıntıda E · türbenin arkasında taşımayı başlat<span className="hidden [@media(pointer:fine)]:inline"> · M: kroki</span></>}</Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Batman · Hasankeyf · Dicle" title="Türbeyi Taşı"
           intro={<>Dicle kıyısında Hasankeyf'i gez: köprü ayakları, El Rızk minaresi, kayalıktaki mağaralar. Sonra <b>Zeynel Bey Türbesi'ni</b> tekerlekli platformla yokuş yukarı <b>Kültür Park'a taşı</b>; ardından baraj gölünün yükselişini izle.</>}
           controls={CONTROLS} note="Uzaklıklar çok kısaltıldı; yol, su seviyesi, kayalık ve yapıların ölçüleri temsilîdir." cta="Kıyıya in" ctaIcon={<Footprints size={18} />}

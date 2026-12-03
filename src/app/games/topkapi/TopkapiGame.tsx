@@ -8,6 +8,7 @@
  * Kapılar: yaklaşınca "gir" düğmesi; ekran kararır, bölge değişir. Aynı anda yalnızca bir bölge çizilir.
  * Kalite: düşük/orta/yüksek (cihaz + ?q=), kare hızı düşerse bir kademe iner; düşük pilde tasarruf kipi.
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -403,7 +404,7 @@ function DialogueBox() {
 }
 function Card({ t, onClose }: { t: Thing; onClose: () => void }) {
   const spin = t.id === 'kasikci' || t.id === 'hancer';
-  return <InfoSheet kicker={t.era} title={t.name} text={<><p>{t.text}</p>{spin && <p className="text-xs text-[#857b70]">Ekranda sürükle: nesneyi çevir</p>}</>} source={t.source} onClose={onClose} onListen={() => topkapiAudio.speak(`${t.name}. ${t.text}`)} />;
+  return <InfoSheet kicker={t.era} title={t.name} photo={PHOTOS[t.id]} text={<><p>{t.text}</p>{spin && <p className="text-xs text-[#857b70]">Ekranda sürükle: nesneyi çevir</p>}</>} source={t.source} onClose={onClose} onListen={() => topkapiAudio.speak(`${t.name}. ${t.text}`)} />;
 }
 function MiniMap() {
   const [, force] = useState(0);

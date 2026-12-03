@@ -5,6 +5,7 @@
  * tırmanır. Her yeni kademe (dam) sayılır; yükseldikçe Mezopotamya ovasının pusu açılır. Zinciriye'nin taç kapısından avluya girer,
  * en üst sokaktan medresenin damına çıkar. 8 ayrıntı (E ile kart) + 5 dam. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -105,7 +106,7 @@ export default function MardinGame({ onExit }: { onExit: () => void }) {
           {!S.card && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · merdivenlerden damdan dama tırman · parıltılı ayrıntıda E<span className="hidden [@media(pointer:fine)]:inline"> · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Mardin · Zinciriye Medresesi · 1385" title="Damdan Dama"
           intro={<>Yamacın dibindeki sokaktan başla. Her evin damı bir üstteki evin terası: merdivenlerden ve abbaranın altından geçip <b>5 dam</b> yüksel, Zinciriye'nin avlusuna gir, damından ovaya bak. <b>8 ayrıntıyı</b> incele.</>}
           controls={CONTROLS} note="Kademe sayısı, ev düzeni, merdivenler ve medresenin iç düzeni temsilîdir." cta="Tırmanmaya başla" ctaIcon={<Footprints size={18} />}

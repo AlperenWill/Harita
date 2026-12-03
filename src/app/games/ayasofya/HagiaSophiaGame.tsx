@@ -8,6 +8,7 @@
  * Göz uyumu korunur: karanlık narteksten nefe geçince pozlama bir süre yüksek kalır → göz kamaşır, sonra uyum sağlar.
  */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PHOTOS } from './photos';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor, Sky } from '@react-three/drei';
@@ -395,7 +396,7 @@ function Hint({ text }: { text: string }) {
 function InfoCard({ poi, onClose }: { poi: Poi | null; onClose: () => void }) {
   if (!poi) return null;
   const KIND = { mozaik: 'Mozaik', sutun: 'Sütun', mimari: 'Mimari', osmanli: 'Osmanlı eklemesi' } as const;
-  return <InfoSheet kicker={`${KIND[poi.kind]} · ${poi.era}`} title={poi.name} text={<><p>{poi.text}</p>{poi.kind === 'mozaik' && <p className="text-xs text-[#857b70]">Modeldeki pano stilize bir canlandırmadır; özgün mozaiğin kopyası değildir.</p>}</>} source={poi.source} onClose={onClose} onListen={() => hagiaAudio.speak(`${poi.name}. ${poi.text}`)} />;
+  return <InfoSheet kicker={`${KIND[poi.kind]} · ${poi.era}`} title={poi.name} photo={PHOTOS[poi.id]} text={<><p>{poi.text}</p>{poi.kind === 'mozaik' && <p className="text-xs text-[#857b70]">Modeldeki pano stilize bir canlandırmadır; özgün mozaiğin kopyası değildir.</p>}</>} source={poi.source} onClose={onClose} onListen={() => hagiaAudio.speak(`${poi.name}. ${poi.text}`)} />;
 }
 function StartCard({ stage, onEnter, onExit }: { stage: number; onEnter: () => void; onExit?: () => void }) {
   return <StartSheet kicker="İstanbul · UNESCO Dünya Mirası · 537" title="Ayasofya: Işığın ve Taşın Dansı" loading={(stage + 1) / 3}

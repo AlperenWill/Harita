@@ -77,4 +77,4 @@ Oyunda kullanımı: `const G = useSettings()`; kademe `initialTier(G)`, otomatik
 - Hata swiftshader (başsız Chromium) ile yakalandı; gerçek ekran kartlarında görülüp görülmediği doğrulanmadı.
 
 ### Ege zip oyunları
-`afrodisias`, `didyma`, `kusadasi`, `bergama`, `smyrna`, `alacati`, `aigai`, `bodrum`, `myndos`, `usak-ataturk-evi` ve `germiyan-sokagi` ortak `miras-ui` ile çalışır. Ayrıntı: `docs/EGE-ZIP-OYUNLARI.md`.
+`afrodisias`, `didyma`, `kusadasi`, `bergama`, `smyrna`, `alacati`, `aigai`, `bodrum`, `myndos`, `usak-ataturk-evi`, `afyon-kalesi` ve `germiyan-sokagi` ortak `miras-ui` ile çalışır. Ayrıntı: `docs/EGE-ZIP-OYUNLARI.md`.

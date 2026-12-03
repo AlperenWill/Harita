@@ -9,6 +9,7 @@
  * Şanlıurfa ve öteki oyunlarla tutarlılık: aynı cihaz profili (?q=), ?debug (__hattusa), pil tasarrufu, tr-TR sesli okuma (erkek bekçi sesi),
  *   WebGL yoksa Vikipedi fotoğraflı yedek, kaynaklı kartlar.
  */
+import { PHOTOS } from './photos';
 import { freePos, freeStep, inputDir } from '../shared/route';
 import { SceneFog } from '../shared/SceneFog';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -345,7 +346,7 @@ function Dialog({ d, onNext }: { d: { gate: GateId; i: number }; onNext: () => v
   );
 }
 function ReliefCard({ r, onClose }: { r: Relief; onClose: () => void }) {
-  return <InfoSheet kicker="Rölyef inceleme" title={r.name} text={r.text} source={r.source} onClose={onClose} onListen={() => audio.speak(`${r.name}. ${r.text}`)} />;
+  return <InfoSheet kicker="Rölyef inceleme" title={r.name} photo={PHOTOS[r.id]} text={r.text} source={r.source} onClose={onClose} onListen={() => audio.speak(`${r.name}. ${r.text}`)} />;
 }
 const THEME = { accent: '#a8622f' };
 const CONTROLS = [

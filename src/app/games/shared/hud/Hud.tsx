@@ -14,6 +14,7 @@
  * Oyuna özgü tek şey VURGU rengidir (accent): ana düğme, ilerleme, başlık üstü etiket.
  */
 import { useSettings, urlQuality, type Quality } from './settings';
+import { photoSrc, type Photo } from '../photo';
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, BatteryLow, BookOpen, ExternalLink, HelpCircle, Menu, RotateCcw, Settings, Volume2, VolumeX, X, Captions, CaptionsOff, Map as MapIcon, Play, MousePointer2 } from 'lucide-react';
 
@@ -196,9 +197,26 @@ export function ToolPanel({ title, children, defaultOpen = true }: { title: Reac
   );
 }
 
+/* ---------- gerçek fotoğraf ---------- */
+/** Bilgi kartındaki gerçek fotoğraf: oyuncu gerçekte neye baktığını görür; yazar ve lisans altta */
+export function PhotoFigure({ photo }: { photo: Photo }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <figure className="mt-3 overflow-hidden rounded-2xl bg-black/5">
+      <img src={photoSrc(photo)} alt={photo.alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block aspect-[16/10] w-full object-cover" />
+      <figcaption className="flex flex-wrap items-center gap-x-1.5 px-3 py-1.5 text-[11px] leading-snug text-[#857b70]">
+        <span className="font-semibold text-[#4a433c]">Gerçekte</span>
+        <span>·</span>
+        <a href={photo.page} target="_blank" rel="noreferrer" className="underline underline-offset-2">Fotoğraf: {photo.author} · {photo.license}</a>
+      </figcaption>
+    </figure>
+  );
+}
+
 /* ---------- bilgi paneli ---------- */
 /** Alttan açılan bilgi paneli; masaüstünde sağ altta kart */
-export function InfoSheet({ kicker, title, text, source, onClose, onListen }: { kicker: ReactNode; title: ReactNode; text: ReactNode; source?: { title: string; url: string }; onClose?: () => void; onListen?: () => void }) {
+export function InfoSheet({ kicker, title, text, source, photo, onClose, onListen }: { kicker: ReactNode; title: ReactNode; text: ReactNode; source?: { title: string; url: string }; photo?: Photo; onClose?: () => void; onListen?: () => void }) {
   const t = useTheme();
   // Esc kartı kapatır (≡ menüyü açmaz)
   const close = useRef(onClose); close.current = onClose;
@@ -211,6 +229,7 @@ export function InfoSheet({ kicker, title, text, source, onClose, onListen }: { 
           <div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-[0.12em]" style={{ color: t.accent }}>{kicker}</p><h2 className="mt-0.5 text-xl font-bold leading-snug">{title}</h2></div>
           {onClose && <button onClick={onClose} className="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/5" aria-label="Kapat"><X size={18} /></button>}
         </div>
+        {photo && <PhotoFigure photo={photo} />}
         <div className="mt-2 grid gap-1.5 text-[15px] leading-relaxed text-[#4a433c]">{typeof text === 'string' ? <p>{text}</p> : text}</div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           {onListen && <button onClick={onListen} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold ring-1 ring-black/10"><Play size={13} /> Dinle</button>}

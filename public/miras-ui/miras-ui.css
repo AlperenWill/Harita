@@ -125,3 +125,6 @@
 .mu-layer.mu-hide .mu-top{visibility:hidden}
 /* telefonda E istemi joystick ve koş düğmesinin üstünde dursun */
 @media(pointer:coarse){.mu-prompt{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 150px)}}
+/* oyunun genel p/a kurallarına karşı rozet yazıları */
+.mu-layer .mu-obj-l{color:var(--mu-ink)!important}
+.mu-layer .mu-obj-s{color:var(--mu-mut)!important}
