@@ -11,6 +11,7 @@
  * Öteki oyunlarla tutarlılık: ?q=low|medium|high, ?debug (__efes), pil tasarrufu, tr-TR sesli okuma, WebGL yoksa Vikipedi fotoğraflı yedek.
  */
 import { freePos, walkFree } from '../shared/route';
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -191,7 +192,7 @@ function Controller({ saver }: { saver: boolean }) {
 
 /* ---------- arayüz ---------- */
 function Card({ w, onClose }: { w: Window; onClose: () => void }) {
-  return <InfoSheet kicker={`Zaman penceresi · ${w.era}`} title={w.name} text={<><p><span className="font-semibold text-[#1f1b17]">Bugün: </span>{w.now}</p><p><span className="font-semibold text-[#1f1b17]">O zaman: </span>{w.then}</p></>} source={w.source} onClose={onClose} />;
+  return <InfoSheet kicker={`Zaman penceresi · ${w.era}`} title={w.name} photo={PHOTOS[w.id]} text={<><p><span className="font-semibold text-[#1f1b17]">Bugün: </span>{w.now}</p><p><span className="font-semibold text-[#1f1b17]">O zaman: </span>{w.then}</p></>} source={w.source} onClose={onClose} />;
 }
 const THEME = { accent: '#b98a3e' };
 const CONTROLS = [

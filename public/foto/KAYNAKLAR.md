@@ -1,0 +1,71 @@
+# Bilgi kartı fotoğrafları — kaynaklar ve lisanslar
+
+Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp yeniden kaydedildi (içerikleri değiştirilmedi). Her fotoğrafın yazarı ve lisansı oyundaki bilgi kartında da gösterilir. CC BY-SA lisanslı fotoğrafların küçültülmüş kopyaları aynı lisansla paylaşılır.
+
+## Ayasofya
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `ayasofya/kubbe.jpg` | [Dome Interior Hagia Sophia, Ayasofya Camii (52366542100).jpg](https://commons.wikimedia.org/wiki/File:Dome_Interior_Hagia_Sophia,_Ayasofya_Camii_(52366542100).jpg) | Sonse | CC BY 2.0 |
+| `ayasofya/pandantif.jpg` | [9. Seraph angel. 13th century CE. Ceiling mosaics, Hagia Sophia, Istanbul, Turkey.jpg](https://commons.wikimedia.org/wiki/File:9._Seraph_angel._13th_century_CE._Ceiling_mosaics,_Hagia_Sophia,_Istanbul,_Turkey.jpg) | Osama Shukir Muhammed Amin FRCP(Glasg) | CC BY-SA 4.0 |
+| `ayasofya/yesil-sutun.jpg` | [Istanbul.Hagia Sophia048.jpg](https://commons.wikimedia.org/wiki/File:Istanbul.Hagia_Sophia048.jpg) | Georges Jansoone JoJan | CC BY-SA 3.0 |
+| `ayasofya/omphalion.jpg` | [Hagia Sophia - Omphalion - Ayasofya - Αγία Σοφία - 47856233651.jpg](https://commons.wikimedia.org/wiki/File:Hagia_Sophia_-_Omphalion_-_Ayasofya_-_%CE%91%CE%B3%CE%AF%CE%B1_%CE%A3%CE%BF%CF%86%CE%AF%CE%B1_-_47856233651.jpg) | fusion-of-horizons | CC BY 2.0 |
+| `ayasofya/hat-levha.jpg` | [Kalligráfia Hagia Sophia.jpg](https://commons.wikimedia.org/wiki/File:Kalligr%C3%A1fia_Hagia_Sophia.jpg) | The original uploader was Ogodej at Hungarian Wikipedia. | CC BY-SA 3.0 |
+| `ayasofya/apsis-mozaigi.jpg` | [Apse mosaic Hagia Sophia Virgin and Child.jpg](https://commons.wikimedia.org/wiki/File:Apse_mosaic_Hagia_Sophia_Virgin_and_Child.jpg) | Myrabella | Public domain |
+| `ayasofya/mihrap.jpg` | [Istanbul Hagia Sophia IMG 7977 1920.jpg](https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Sophia_IMG_7977_1920.jpg) | Alexxx1979 | CC BY-SA 4.0 |
+| `ayasofya/minber.jpg` | [Minber - Aya Sofya, Istanbul Minbar - Santa Sofía, Estambul Minbar - Hagia Sophia, Istanbul (6144967018).jpg](https://commons.wikimedia.org/wiki/File:Minber_-_Aya_Sofya,_Istanbul_Minbar_-_Santa_Sof%C3%ADa,_Estambul_Minbar_-_Hagia_Sophia,_Istanbul_(6144967018).jpg) | Enrique Freire from Cartagena, Murcia, España | CC BY 2.0 |
+| `ayasofya/deisis.jpg` | [Deesis mosaic Hagia Sophia.jpg](https://commons.wikimedia.org/wiki/File:Deesis_mosaic_Hagia_Sophia.jpg) | Myrabella | Public domain |
+| `ayasofya/zoe.jpg` | [Empress Zoe mosaic.jpg](https://commons.wikimedia.org/wiki/File:Empress_Zoe_mosaic.jpg) | Joseolgon | CC BY 4.0 |
+| `ayasofya/komnenos.jpg` | [Comnenus mosaics Hagia Sophia.jpg](https://commons.wikimedia.org/wiki/File:Comnenus_mosaics_Hagia_Sophia.jpg) | Bilinmeyen fotoğrafçı | Public domain |
+| `ayasofya/imparator-kapisi.jpg` | [Imperial Gate Hagia Sophia 2007a.jpg](https://commons.wikimedia.org/wiki/File:Imperial_Gate_Hagia_Sophia_2007a.jpg) | Gryffindor  This  panoramic image was created with Autostitc | Public domain |
+
+## Kapadokya (Göreme)
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `kapadokya/goreme.jpg` | [Goreme Open Air Museum, Göreme Açık Hava Müzesi (52399381225).jpg](https://commons.wikimedia.org/wiki/File:Goreme_Open_Air_Museum,_G%C3%B6reme_A%C3%A7%C4%B1k_Hava_M%C3%BCzesi_(52399381225).jpg) | Sonse | CC BY 2.0 |
+| `kapadokya/guvercinlik.jpg` | [Uçhisar Pigeon Valley Uçhisar west to Uçhisar east 0236.jpg](https://commons.wikimedia.org/wiki/File:U%C3%A7hisar_Pigeon_Valley_U%C3%A7hisar_west_to_U%C3%A7hisar_east_0236.jpg) | Dosseman | CC BY-SA 4.0 |
+| `kapadokya/uchisar.jpg` | [Uçhisar Castle 05.jpg](https://commons.wikimedia.org/wiki/File:U%C3%A7hisar_Castle_05.jpg) | Bernard Gagnon | CC BY-SA 3.0 |
+| `kapadokya/pasabag.jpg` | [Pasabagi.jpg](https://commons.wikimedia.org/wiki/File:Pasabagi.jpg) | Noumenon | CC BY-SA 3.0 |
+
+## Efes Antik Kenti
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `efes/odeon.jpg` | [Ephesus - Odeon.jpg](https://commons.wikimedia.org/wiki/File:Ephesus_-_Odeon.jpg) | Bernard Gagnon | CC BY-SA 3.0 |
+| `efes/trajan.jpg` | [Ephesus Fountain of Trajan (7144854389).jpg](https://commons.wikimedia.org/wiki/File:Ephesus_Fountain_of_Trajan_(7144854389).jpg) | Benh LIEU SONG from Torcy, France | CC BY-SA 2.0 |
+| `efes/hadrian.jpg` | [Efes.ruins.jpg](https://commons.wikimedia.org/wiki/File:Efes.ruins.jpg) | Simon Kozhin | CC BY-SA 3.0 |
+| `efes/yamac.jpg` | [Terrace Houses in Ephesus 2024 5.jpg](https://commons.wikimedia.org/wiki/File:Terrace_Houses_in_Ephesus_2024_5.jpg) | Satirdan kahraman | CC BY-SA 4.0 |
+| `efes/celsus.jpg` | [TR.IZ.Selcuk Ephesus Celsus-Library 32 3x2-R 5K.jpg](https://commons.wikimedia.org/wiki/File:TR.IZ.Selcuk_Ephesus_Celsus-Library_32_3x2-R_5K.jpg) | Roy Egloff | CC BY-SA 4.0 |
+| `efes/tiyatro.jpg` | [Ephesus Great Theatre theatre building view in 1992 031.jpg](https://commons.wikimedia.org/wiki/File:Ephesus_Great_Theatre_theatre_building_view_in_1992_031.jpg) | Dosseman | CC BY-SA 4.0 |
+| `efes/arkadiane.jpg` | [Ephesus Arcadian Street, Ephesus Archaeological Site, Selcuk, Turkiye (53525196707).jpg](https://commons.wikimedia.org/wiki/File:Ephesus_Arcadian_Street,_Ephesus_Archaeological_Site,_Selcuk,_Turkiye_(53525196707).jpg) | Warren LeMay from Chicago, IL, United States | CC BY-SA 2.0 |
+
+## Nemrut Dağı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `nemrut/dogu-teras.jpg` | [Nemrut Dagi (2673990602).jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Dagi_(2673990602).jpg) | reibai | CC BY 2.0 |
+| `nemrut/bati-teras.jpg` | [Heads of Antiochus I Theos of Commagene (left) and Zeus Oromasdes (right) on the West terrace of Nemrut Dagı, the tomb of king Antiochus I Theos of Commagene (ruled 70-31 BCE), Turkey (35658960880).jpg](https://commons.wikimedia.org/wiki/File:Heads_of_Antiochus_I_Theos_of_Commagene_(left)_and_Zeus_Oromasdes_(right)_on_the_West_terrace_of_Nemrut_Dag%C4%B1,_the_tomb_of_king_Antiochus_I_Theos_of_Commagene_(ruled_70-31_BCE),_Turkey_(35658960880).jpg) | Carole Raddato from FRANKFURT, Germany | CC BY-SA 2.0 |
+| `nemrut/bas-antiochos.jpg` | [Nemrut Head of Antiochus I in 2006 1573.jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Head_of_Antiochus_I_in_2006_1573.jpg) | Dosseman | CC BY-SA 4.0 |
+| `nemrut/bas-zeus.jpg` | [Nemrut Head of Zeus Oromasdes in 2006 1565.jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Head_of_Zeus_Oromasdes_in_2006_1565.jpg) | Dosseman | CC BY-SA 4.0 |
+| `nemrut/bas-apollon.jpg` | [APOLLON NEMRUT MOUNTAIN.jpg](https://commons.wikimedia.org/wiki/File:APOLLON_NEMRUT_MOUNTAIN.jpg) | Mkrc85 | CC BY-SA 4.0 |
+| `nemrut/bas-herakles.jpg` | [Nemrut Head of Herakles in 2006 1533b.jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Head_of_Herakles_in_2006_1533b.jpg) | Dosseman | CC BY-SA 4.0 |
+| `nemrut/bas-kommagene.jpg` | [Nemrut Head of Comagene goddess Tyche in 2006 1542.jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Head_of_Comagene_goddess_Tyche_in_2006_1542.jpg) | Dosseman | CC BY-SA 4.0 |
+| `nemrut/koruyucu.jpg` | [Nemrut Lion's and eagle's head on east terrace in 2006 1427.jpg](https://commons.wikimedia.org/wiki/File:Nemrut_Lion%27s_and_eagle%27s_head_on_east_terrace_in_2006_1427.jpg) | Dosseman | CC BY-SA 4.0 |
+| `nemrut/dexiosis.jpg` | [OTNemrutDagiWestterrasseDexiosis.jpg](https://commons.wikimedia.org/wiki/File:OTNemrutDagiWestterrasseDexiosis.jpg) | Ziegler175 | CC BY-SA 4.0 |
+| `nemrut/sunak.jpg` | [NemrudOstAltar.jpg](https://commons.wikimedia.org/wiki/File:NemrudOstAltar.jpg) | Klaus-Peter Simon | CC BY-SA 3.0 |
+| `nemrut/tumulus.jpg` | [NemrutTumulusundAufstieg.jpg](https://commons.wikimedia.org/wiki/File:NemrutTumulusundAufstieg.jpg) | Klaus-Peter Simon | CC BY-SA 3.0 |
+| `nemrut/genel.jpg` | [Mount Nemrut sunrise.jpg](https://commons.wikimedia.org/wiki/File:Mount_Nemrut_sunrise.jpg) | Liselottediehl | CC BY-SA 4.0 |
+| `nemrut/atalar.jpg` | [Persian ancestors... (4961469503).jpg](https://commons.wikimedia.org/wiki/File:Persian_ancestors..._(4961469503).jpg) | Klearchos Kapoutsis from Santorini, Greece | CC BY 2.0 |
+
+## Sümela Manastırı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `sumela/vadi.jpg` | [Altındere Valley Park & Sümela Monestry.jpg](https://commons.wikimedia.org/wiki/File:Alt%C4%B1ndere_Valley_Park_%26_S%C3%BCmela_Monestry.jpg) | Frhtmst | CC BY-SA 4.0 |
+| `sumela/kemer.jpg` | [Aqueduct of Sumela.JPG](https://commons.wikimedia.org/wiki/File:Aqueduct_of_Sumela.JPG) | Jaba1977 | Attribution |
+| `sumela/kurulus.jpg` | [Sumela Showing Location.JPG](https://commons.wikimedia.org/wiki/File:Sumela_Showing_Location.JPG) | Bjørn Christian Tørrissen | CC BY-SA 3.0 |
+| `sumela/kilise.jpg` | [Rock Church, Sumela.JPG](https://commons.wikimedia.org/wiki/File:Rock_Church,_Sumela.JPG) | Alaexis | CC BY-SA 3.0 |
+| `sumela/fresk.jpg` | [Fresco of Sumela-3.JPG](https://commons.wikimedia.org/wiki/File:Fresco_of_Sumela-3.JPG) | Jaba1977 | Attribution |
+| `sumela/terk.jpg` | [Sumela (22 August 1993) 6 (39904585963).jpg](https://commons.wikimedia.org/wiki/File:Sumela_(22_August_1993)_6_(39904585963).jpg) | Carl Campbell from Querétaro, Mexico | CC BY-SA 2.0 |
+| `sumela/restorasyon.jpg` | [Sumela Monastery 04.jpg](https://commons.wikimedia.org/wiki/File:Sumela_Monastery_04.jpg) | BSRF | CC BY-SA 4.0 |
