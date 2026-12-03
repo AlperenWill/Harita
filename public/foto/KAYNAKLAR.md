@@ -188,3 +188,77 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `hasankeyf/turbe.jpg` | [Hasankeyf Zeynel Bey Türbesi 1926b.jpg](https://commons.wikimedia.org/wiki/File:Hasankeyf_Zeynel_Bey_T%C3%BCrbesi_1926b.jpg) | Dosseman | CC BY-SA 4.0 |
 | `hasankeyf/kopru.jpg` | [Tigris, Hasankeyf, Turkey, 2010.jpg](https://commons.wikimedia.org/wiki/File:Tigris,_Hasankeyf,_Turkey,_2010.jpg) | Tugrul Kagan Ates | CC BY 3.0 |
 | `hasankeyf/minare.jpg` | [Hasankeyf El Rizk Mosque 1721.jpg](https://commons.wikimedia.org/wiki/File:Hasankeyf_El_Rizk_Mosque_1721.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Selimiye Camii
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `selimiye/sinan.jpg` | [Edirne Selimiye Mosque Exterior NW corner in 2006 2406.jpg](https://commons.wikimedia.org/wiki/File:Edirne_Selimiye_Mosque_Exterior_NW_corner_in_2006_2406.jpg) | Dosseman | CC BY-SA 4.0 |
+| `selimiye/minare.jpg` | [Edirne Selimiye Mosque Exterior South side 037.jpg](https://commons.wikimedia.org/wiki/File:Edirne_Selimiye_Mosque_Exterior_South_side_037.jpg) | Dosseman | CC BY-SA 4.0 |
+| `selimiye/avlu.jpg` | [Courtyard of the Selimiye Mosque 02.jpg](https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Selimiye_Mosque_02.jpg) | Dosseman | CC BY-SA 4.0 |
+| `selimiye/mekan.jpg` | [Selimiye Mosque Mosque 0175.jpg](https://commons.wikimedia.org/wiki/File:Selimiye_Mosque_Mosque_0175.jpg) | Dosseman | CC BY-SA 4.0 |
+| `selimiye/kubbe.jpg` | [Interior of dome, Selimiye Mosque, Edirne - Tarik Kaan Muslu.jpg](https://commons.wikimedia.org/wiki/File:Interior_of_dome,_Selimiye_Mosque,_Edirne_-_Tarik_Kaan_Muslu.jpg) | Tarikkaanmuslu | CC BY-SA 4.0 |
+| `selimiye/cini.jpg` | [Iznik tiles in in Selimiye mosque in Edirne 6271.jpg](https://commons.wikimedia.org/wiki/File:Iznik_tiles_in_in_Selimiye_mosque_in_Edirne_6271.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Akdamar Kilisesi
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `akdamar/gagik.jpg` | [King Gagik I Artsruni of Vaspurakan, holding a model of the Cathedral of the Holy Cross, Аghtamar, facade relief, Armenia, 915–921.jpg](https://commons.wikimedia.org/wiki/File:King_Gagik_I_Artsruni_of_Vaspurakan,_holding_a_model_of_the_Cathedral_of_the_Holy_Cross,_%D0%90ghtamar,_facade_relief,_Armenia,_915%E2%80%93921.jpg) | Francesco Bini | CC BY-SA 4.0 |
+| `akdamar/yunus.jpg` | [Akdamar Jonah and the whale relief 4294.jpg](https://commons.wikimedia.org/wiki/File:Akdamar_Jonah_and_the_whale_relief_4294.jpg) | Dosseman | CC BY-SA 4.0 |
+| `akdamar/davut.jpg` | [Akdamar David and Goliath relief 035.jpg](https://commons.wikimedia.org/wiki/File:Akdamar_David_and_Goliath_relief_035.jpg) | Dosseman | CC BY-SA 4.0 |
+| `akdamar/daniel.jpg` | [Akdamar Daniel in the lion's den relief 4435.jpg](https://commons.wikimedia.org/wiki/File:Akdamar_Daniel_in_the_lion%27s_den_relief_4435.jpg) | Dosseman | CC BY-SA 4.0 |
+| `akdamar/ibrahim.jpg` | [Abraham und Isaak.JPG](https://commons.wikimedia.org/wiki/File:Abraham_und_Isaak.JPG) | Thomas Rolle | CC BY-SA 3.0 |
+| `akdamar/hayvan.jpg` | [Akdamar Isolated animals relief 052.jpg](https://commons.wikimedia.org/wiki/File:Akdamar_Isolated_animals_relief_052.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Zinciriye Medresesi ve Mardin
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `mardin/tackapi.jpg` | [Sultan Isa Medrese DSCF9768.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Isa_Medrese_DSCF9768.jpg) | R Prazeres | CC BY-SA 4.0 |
+| `mardin/yildiz.jpg` | [Sultan Isa Medrese DSCF9672.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Isa_Medrese_DSCF9672.jpg) | R Prazeres | CC BY-SA 4.0 |
+| `mardin/kubbe.jpg` | [Mardin Sultan Isa Medresesi Both domes in 2025 0915.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Sultan_Isa_Medresesi_Both_domes_in_2025_0915.jpg) | Dosseman | CC BY-SA 4.0 |
+| `mardin/ova.jpg` | [View from Mardin to the Mesopotamian plains.jpg](https://commons.wikimedia.org/wiki/File:View_from_Mardin_to_the_Mesopotamian_plains.jpg) | Florian Koch 
+
+French translation by Yolan Chériaux | CC BY-SA 2.0 |
+| `mardin/eyvan.jpg` | [Mardin Courtyard Sultan Isa Medresesi 2439.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Courtyard_Sultan_Isa_Medresesi_2439.jpg) | Dosseman | CC BY-SA 4.0 |
+| `mardin/mescit.jpg` | [Mardin Sultan Isa Sultan Isa Medresesi cenotaph 2438.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Sultan_Isa_Sultan_Isa_Medresesi_cenotaph_2438.jpg) | Dosseman | CC BY-SA 4.0 |
+| `mardin/taseve.jpg` | [Mardin View from Olgunlaşma Enstitüleri to Castle and Zinciriye Medresesi in 2025 8894.jpg](https://commons.wikimedia.org/wiki/File:Mardin_View_from_Olgunla%C5%9Fma_Enstit%C3%BCleri_to_Castle_and_Zinciriye_Medresesi_in_2025_8894.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Amasya Kral Kaya Mezarları
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `amasya/pontus.jpg` | [Kral Kaya Mezarları, Amasya.jpg](https://commons.wikimedia.org/wiki/File:Kral_Kaya_Mezarlar%C4%B1,_Amasya.jpg) | Zeynel Cebeci | CC BY-SA 4.0 |
+| `amasya/tunel.jpg` | [Amasya passage between central terrace and tomb D (1993).jpg](https://commons.wikimedia.org/wiki/File:Amasya_passage_between_central_terrace_and_tomb_D_(1993).jpg) | Mark Landon | CC BY 4.0 |
+| `amasya/oyma.jpg` | [Amasya tomb at base of cliff east of palace terrace from SW (1993).jpg](https://commons.wikimedia.org/wiki/File:Amasya_tomb_at_base_of_cliff_east_of_palace_terrace_from_SW_(1993).jpg) | Mark Landon | CC BY 4.0 |
+| `amasya/yaliboyu.jpg` | [Amasya - The riverside.jpg](https://commons.wikimedia.org/wiki/File:Amasya_-_The_riverside.jpg) | E4024 | CC BY-SA 4.0 |
+| `amasya/hazeranlar.jpg` | [Hazeranlar Konağı 2015-09-29 07.55.19 1792515899.JPG](https://commons.wikimedia.org/wiki/File:Hazeranlar_Kona%C4%9F%C4%B1_2015-09-29_07.55.19_1792515899.JPG) | Canercangul | CC BY-SA 4.0 |
+| `amasya/harsena.jpg` | [Amasya Kalesi 01.jpg](https://commons.wikimedia.org/wiki/File:Amasya_Kalesi_01.jpg) | Zeynel Cebeci | CC BY-SA 4.0 |
+| `amasya/buyuk.jpg` | [Kral Kaya Mezarlıkları & Amasya Kalesi.jpg](https://commons.wikimedia.org/wiki/File:Kral_Kaya_Mezarl%C4%B1klar%C4%B1_%26_Amasya_Kalesi.jpg) | Talha Armağan | CC BY-SA 4.0 |
+
+## Ahlat Selçuklu Meydan Mezarlığı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `ahlat/mezarlik.jpg` | [Turkey Seljuk Cemetery Ahlat (10).jpg](https://commons.wikimedia.org/wiki/File:Turkey_Seljuk_Cemetery_Ahlat_(10).jpg) | Zorka Sojka | CC BY-SA 4.0 |
+| `ahlat/sahide.jpg` | [Ancient tombstones in the historical cemetery of Selcuk Turks from 12th century, in the town of Ahlat, Turkey.jpg](https://commons.wikimedia.org/wiki/File:Ancient_tombstones_in_the_historical_cemetery_of_Selcuk_Turks_from_12th_century,_in_the_town_of_Ahlat,_Turkey.jpg) | Mehmetkrckrc | CC BY-SA 4.0 |
+| `ahlat/donemler.jpg` | [Turkey Seljuk Cemetery Ahlat (06).jpg](https://commons.wikimedia.org/wiki/File:Turkey_Seljuk_Cemetery_Ahlat_(06).jpg) | Zorka Sojka | CC BY-SA 4.0 |
+| `ahlat/kazi.jpg` | [Ahlat Excavations in 2006 03.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Excavations_in_2006_03.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ahlat/ulu.jpg` | [Ahlat Ulu Kümbet exterior whole in 2006 06.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Ulu_K%C3%BCmbet_exterior_whole_in_2006_06.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ahlat/bayindir.jpg` | [Ahlat Bayindir kümbet and mosque.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Bayindir_k%C3%BCmbet_and_mosque.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ahlat/geometrik.jpg` | [Ahlat Gravestone Coffin style in 2006 09b.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Gravestone_Coffin_style_in_2006_09b.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ahlat/palmet.jpg` | [Ahlat Gravestone Individual in 2006 17.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Gravestone_Individual_in_2006_17.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ahlat/usta.jpg` | [Ahlat Gravestone Individual in 2006 29.jpg](https://commons.wikimedia.org/wiki/File:Ahlat_Gravestone_Individual_in_2006_29.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Dolmabahçe Sarayı
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `dolmabahce/muayede-avize.jpg` | [Dolmabahçe Palace - The Giant Chandelier in the Ceremonial Hall, Istanbul (2275183315).jpg](https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_Palace_-_The_Giant_Chandelier_in_the_Ceremonial_Hall,_Istanbul_(2275183315).jpg) | Dan from Brussels, Europe | CC BY-SA 2.0 |
+| `dolmabahce/kubbe.jpg` | [Dolmabahce Palace (3220479960).jpg](https://commons.wikimedia.org/wiki/File:Dolmabahce_Palace_(3220479960).jpg) | KLMircea | CC BY-SA 2.0 |
+| `dolmabahce/kristal-korkuluk.jpg` | [Dolmabahçe palace Crystal Staircase in 1993 016.jpg](https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_palace_Crystal_Staircase_in_1993_016.jpg) | Dosseman | CC BY-SA 4.0 |
+| `dolmabahce/cam-tavan.jpg` | [Atrium of the Crystal Staircase, Dolmabahçe Palace, Istanbul.jpg](https://commons.wikimedia.org/wiki/File:Atrium_of_the_Crystal_Staircase,_Dolmabah%C3%A7e_Palace,_Istanbul.jpg) | Julian Lupyan | CC0 |
+| `dolmabahce/yaldiz-tavan.jpg` | [2007-03-11 03-17 Istanbul 111 Dolmabahce Palast (2719243980).jpg](https://commons.wikimedia.org/wiki/File:2007-03-11_03-17_Istanbul_111_Dolmabahce_Palast_(2719243980).jpg) | Allie_Caulfield | CC BY 2.0 |
+| `dolmabahce/sufera-avize.jpg` | [Süfera Salonu Dolmabahce.jpg](https://commons.wikimedia.org/wiki/File:S%C3%BCfera_Salonu_Dolmabahce.jpg) | Nérostrateur | CC BY 2.5 |
+| `dolmabahce/aynali-konsol.jpg` | [Dolmabahce Palace 54.jpg](https://commons.wikimedia.org/wiki/File:Dolmabahce_Palace_54.jpg) | Mircea Ostoia | CC BY-SA 2.0 |
