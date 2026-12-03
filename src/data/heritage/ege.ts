@@ -179,5 +179,11 @@ const sites: HeritageSite[] = [
     summary: '1890’larda yapılan konak, Kurtuluş Savaşı sırasında Atatürk’ün Uşak’taki karargâhı olarak kullanıldı; bugün müze olarak etnografya koleksiyonuyla birlikte gezilir. (Haritadaki nokta yaklaşıktır.)',
     didYouKnow: 'Müze binası aynı zamanda Uşak’ın geleneksel konut mimarisinden bir örnektir.',
   },
+  {
+    id: 'afyon-kalesi', name: 'Afyonkarahisar Kalesi', province: 'Afyon', category: 'mimari', period: 'bizans',
+    coord: [30.5380, 38.7653], wiki: 'Afyonkarahisar Kalesi',
+    summary: 'Kentin ortasında yükselen volkanik kayanın üzerindeki kale; surları ve sarnıçlarıyla Hitit döneminden Osmanlı\'ya kadar kullanılmıştır.',
+    didYouKnow: 'Kentin eski adı "Karahisar" (kara kale), bu koyu renkli volkanik kayadan gelir.',
+  },
 ];
 export default sites;

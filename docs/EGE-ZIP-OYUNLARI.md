@@ -14,6 +14,7 @@ Zip ile gelen Vite/Node projeleri derlenip `public/<klasör>/` altına konuldu. 
 | `bodrum` | Bodrum Kalesi ve çevresi | Muğla | heritage kaydı `bodrum-kalesi` |
 | `myndos` | Myndos (Gümüşlük) | Muğla | |
 | `usak-ataturk-evi` | Uşak Atatürk ve Etnografya Müzesi | Uşak | özel derleme (`project.mjs`) |
+| `afyon-kalesi` | Afyonkarahisar Kalesi | Afyon | Vite + three 0.180; rehber fotoğrafları yerel kopya (`foto/`); masaüstüne sürükleyerek bakış eklendi |
 | `germiyan-sokagi` | Germiyan Sokağı | Kütahya | önceki sürüm kendi koyu arayüzündeydi; ortak arayüze geçirildi |
 
 ## Arayüz bağlama deseni
