@@ -149,3 +149,42 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `odunpazari/cumba.jpg` | [Eskisehir Odunpazarı tour in 2018 8597.jpg](https://commons.wikimedia.org/wiki/File:Eskisehir_Odunpazar%C4%B1_tour_in_2018_8597.jpg) | Dosseman | CC BY-SA 4.0 |
 | `odunpazari/hatil.jpg` | [Traditional Odunpazarı houses, Eskişehir.jpg](https://commons.wikimedia.org/wiki/File:Traditional_Odunpazar%C4%B1_houses,_Eski%C5%9Fehir.jpg) | Serragok | CC BY-SA 4.0 |
 | `odunpazari/unesco.jpg` | [Eskisehir Odunpazarı tour in 2018 8602.jpg](https://commons.wikimedia.org/wiki/File:Eskisehir_Odunpazar%C4%B1_tour_in_2018_8602.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Troya
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `troya/at.jpg` | [Trojan horse replica, Hissarlik (Troy), Dec 2011.jpg](https://commons.wikimedia.org/wiki/File:Trojan_horse_replica,_Hissarlik_(Troy),_Dec_2011.jpg) | Assassin3577 | CC BY-SA 3.0 |
+| `troya/surlar.jpg` | [Troy east wall right of east tower 2613.jpg](https://commons.wikimedia.org/wiki/File:Troy_east_wall_right_of_east_tower_2613.jpg) | Dosseman | CC BY-SA 4.0 |
+| `troya/yarma.jpg` | [Troy Schliemann trench 7757.jpg](https://commons.wikimedia.org/wiki/File:Troy_Schliemann_trench_7757.jpg) | Dosseman | CC BY-SA 4.0 |
+| `troya/odeon.jpg` | [Troy Odeion 2716.jpg](https://commons.wikimedia.org/wiki/File:Troy_Odeion_2716.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Safranbolu
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `safranbolu/unesco.jpg` | [Safranbolu walk about town 8288.jpg](https://commons.wikimedia.org/wiki/File:Safranbolu_walk_about_town_8288.jpg) | Dosseman | CC BY-SA 4.0 |
+| `safranbolu/cinci.jpg` | [Cinci Han, Safranbolu 2014.jpg](https://commons.wikimedia.org/wiki/File:Cinci_Han,_Safranbolu_2014.jpg) | Hamdigumus | CC0 |
+| `safranbolu/evler.jpg` | [Safranbolu traditional house 1.jpg](https://commons.wikimedia.org/wiki/File:Safranbolu_traditional_house_1.jpg) | Uğur Başak | CC BY-SA 3.0 |
+| `safranbolu/kaymakamlar.jpg` | [Kaymakamlar Museum - 2014.10 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Kaymakamlar_Museum_-_2014.10_-_panoramio.jpg) | rheins | CC BY 3.0 |
+| `safranbolu/tavan.jpg` | [Yörük Evi Tavanı, Safranbolu 2014.jpg](https://commons.wikimedia.org/wiki/File:Y%C3%B6r%C3%BCk_Evi_Tavan%C4%B1,_Safranbolu_2014.jpg) | Hamdigumus | CC0 |
+
+## Diyarbakır Surları ve Hevsel Bahçeleri
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `diyarbakirsur/sur.jpg` | [Roman Walls at Diyarbaki (6526104771).jpg](https://commons.wikimedia.org/wiki/File:Roman_Walls_at_Diyarbaki_(6526104771).jpg) | David Stanley from Nanaimo, Canada | CC BY 2.0 |
+| `diyarbakirsur/mardinkapi.jpg` | [Diyarbakır Outside walls South side at Mardin Kapı in 2025 0640.jpg](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_South_side_at_Mardin_Kap%C4%B1_in_2025_0640.jpg) | Dosseman | CC BY-SA 4.0 |
+| `diyarbakirsur/yedikardes.jpg` | [Diyarbakır Yedi Kardeş Burcu in 2025 0651.jpg](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Yedi_Karde%C5%9F_Burcu_in_2025_0651.jpg) | Dosseman | CC BY-SA 4.0 |
+| `diyarbakirsur/burclar.jpg` | [City Wall and Battlements - Diyarbakir - Turkey (5777328071).jpg](https://commons.wikimedia.org/wiki/File:City_Wall_and_Battlements_-_Diyarbakir_-_Turkey_(5777328071).jpg) | Adam Jones from Kelowna, BC, Canada | CC BY-SA 2.0 |
+| `diyarbakirsur/kitabe.jpg` | [Diyarbakır Outside walls South side at Mardin Kapı in 2025 8670.jpg](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Outside_walls_South_side_at_Mardin_Kap%C4%B1_in_2025_8670.jpg) | Dosseman | CC BY-SA 4.0 |
+| `diyarbakirsur/hevsel.jpg` | [Hevsel Bahçeleri.jpg](https://commons.wikimedia.org/wiki/File:Hevsel_Bah%C3%A7eleri.jpg) | Cemallamec | CC BY-SA 3.0 |
+| `diyarbakirsur/kopru.jpg` | [Amed - Diyarbakır historical ten-eyed bridge 03.jpg](https://commons.wikimedia.org/wiki/File:Amed_-_Diyarbak%C4%B1r_historical_ten-eyed_bridge_03.jpg) | ArdviAnahlta | CC BY-SA 4.0 |
+
+## Hasankeyf
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `hasankeyf/turbe.jpg` | [Hasankeyf Zeynel Bey Türbesi 1926b.jpg](https://commons.wikimedia.org/wiki/File:Hasankeyf_Zeynel_Bey_T%C3%BCrbesi_1926b.jpg) | Dosseman | CC BY-SA 4.0 |
+| `hasankeyf/kopru.jpg` | [Tigris, Hasankeyf, Turkey, 2010.jpg](https://commons.wikimedia.org/wiki/File:Tigris,_Hasankeyf,_Turkey,_2010.jpg) | Tugrul Kagan Ates | CC BY 3.0 |
+| `hasankeyf/minare.jpg` | [Hasankeyf El Rizk Mosque 1721.jpg](https://commons.wikimedia.org/wiki/File:Hasankeyf_El_Rizk_Mosque_1721.jpg) | Dosseman | CC BY-SA 4.0 |

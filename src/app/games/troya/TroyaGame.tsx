@@ -8,6 +8,7 @@
  * KAMERA: birinci şahıs, rotaya kilitli (W/S ya da dikey sürükleme), bakış serbest (Efes, Pamukkale ile aynı şema).
  * Öteki oyunlarla tutarlılık: ?q=, ?debug (__troya), tr-TR sesli okuma, WebGL yoksa Vikipedi fotoğraflı yedek.
  */
+import { PHOTOS } from './photos';
 import { freePos, walkFree } from '../shared/route';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -169,7 +170,7 @@ function Quiz({ q, wrong, onPick }: { q: Stop; wrong: string | null; onPick: (p:
   );
 }
 function Card({ s, onClose }: { s: Stop; onClose: () => void }) {
-  return <InfoSheet kicker={`${s.answer ? `Troya ${s.answer} · $${LAYERS.find((l) => l.n === s.answer)!.era}` : 'Giriş'}`} title={s.name} text={s.text} source={s.source} onClose={onClose} />;
+  return <InfoSheet kicker={`${s.answer ? `Troya ${s.answer} · $${LAYERS.find((l) => l.n === s.answer)!.era}` : 'Giriş'}`} title={s.name} photo={PHOTOS[s.id]} text={s.text} source={s.source} onClose={onClose} />;
 }
 const THEME = { accent: '#b07a3c' };
 const CONTROLS = [

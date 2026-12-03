@@ -5,6 +5,7 @@
  * Hevsel Bahçeleri'ne ve Dicle kıyısına iner. 8 ayrıntı (E ile kart) ve dürbünle bulunacak 6 kitabe/kabartma: dürbünü aç (B ya da düğme),
  * hedefi artı işaretinin ortasında kısa bir süre tut. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -119,7 +120,7 @@ export default function DiyarbakirSurGame({ onExit }: { onExit: () => void }) {
           {!S.card && S.lens && aimT && <InteractPrompt icon={<ScrollText size={18} />} label={`Okunuyor: ${aimT.name}`} onClick={() => undefined} />}
           {!S.card && <Hint>{S.lens ? 'Kitabeyi artı işaretinin ortasında tut · B: dürbünü kapat' : <>Joystick ya da WASD ile yürü · parıltılı ayrıntıda E · dürbünle kitabeleri ara<span className="hidden [@media(pointer:fine)]:inline"> · B: dürbün · M: kroki</span></>}</Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} photo={PHOTOS[S.card.id]} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Diyarbakır · Sur ve Hevsel · UNESCO 2015" title="Bazalt Surların Kitabeleri"
           intro={<>Mardin Kapı'dan yola çık; Yedi Kardeş ve Ulu Beden burçlarına yürü, merdivenle sur üstüne çık, Hevsel Bahçeleri'ne in. <b>8 ayrıntıyı</b> incele, <b>dürbünle 6 kitabe ve kabartmayı</b> bul.</>}
           controls={CONTROLS} note="Uzaklıklar kısaltıldı; burç ölçüleri, kapı biçimi ve yazıların görünümü temsilîdir." cta="Surlara yürü" ctaIcon={<Footprints size={18} />}
