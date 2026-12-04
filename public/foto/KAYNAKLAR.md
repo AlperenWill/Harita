@@ -17,7 +17,7 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `ayasofya/deisis.jpg` | [Deesis mosaic Hagia Sophia.jpg](https://commons.wikimedia.org/wiki/File:Deesis_mosaic_Hagia_Sophia.jpg) | Myrabella | Public domain |
 | `ayasofya/zoe.jpg` | [Empress Zoe mosaic.jpg](https://commons.wikimedia.org/wiki/File:Empress_Zoe_mosaic.jpg) | Joseolgon | CC BY 4.0 |
 | `ayasofya/komnenos.jpg` | [Comnenus mosaics Hagia Sophia.jpg](https://commons.wikimedia.org/wiki/File:Comnenus_mosaics_Hagia_Sophia.jpg) | Bilinmeyen fotoğrafçı | Public domain |
-| `ayasofya/imparator-kapisi.jpg` | [Imperial Gate Hagia Sophia 2007a.jpg](https://commons.wikimedia.org/wiki/File:Imperial_Gate_Hagia_Sophia_2007a.jpg) | Gryffindor  This  panoramic image was created with Autostitc | Public domain |
+| `ayasofya/imparator-kapisi.jpg` | [Imperial Gate Hagia Sophia 2007a.jpg](https://commons.wikimedia.org/wiki/File:Imperial_Gate_Hagia_Sophia_2007a.jpg) | Gryffindor This panoramic image was created with Autostitc | Public domain |
 
 ## Kapadokya (Göreme)
 
@@ -218,9 +218,7 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `mardin/tackapi.jpg` | [Sultan Isa Medrese DSCF9768.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Isa_Medrese_DSCF9768.jpg) | R Prazeres | CC BY-SA 4.0 |
 | `mardin/yildiz.jpg` | [Sultan Isa Medrese DSCF9672.jpg](https://commons.wikimedia.org/wiki/File:Sultan_Isa_Medrese_DSCF9672.jpg) | R Prazeres | CC BY-SA 4.0 |
 | `mardin/kubbe.jpg` | [Mardin Sultan Isa Medresesi Both domes in 2025 0915.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Sultan_Isa_Medresesi_Both_domes_in_2025_0915.jpg) | Dosseman | CC BY-SA 4.0 |
-| `mardin/ova.jpg` | [View from Mardin to the Mesopotamian plains.jpg](https://commons.wikimedia.org/wiki/File:View_from_Mardin_to_the_Mesopotamian_plains.jpg) | Florian Koch 
-
-French translation by Yolan Chériaux | CC BY-SA 2.0 |
+| `mardin/ova.jpg` | [View from Mardin to the Mesopotamian plains.jpg](https://commons.wikimedia.org/wiki/File:View_from_Mardin_to_the_Mesopotamian_plains.jpg) | Florian Koch French translation by Yolan Chériaux | CC BY-SA 2.0 |
 | `mardin/eyvan.jpg` | [Mardin Courtyard Sultan Isa Medresesi 2439.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Courtyard_Sultan_Isa_Medresesi_2439.jpg) | Dosseman | CC BY-SA 4.0 |
 | `mardin/mescit.jpg` | [Mardin Sultan Isa Sultan Isa Medresesi cenotaph 2438.jpg](https://commons.wikimedia.org/wiki/File:Mardin_Sultan_Isa_Sultan_Isa_Medresesi_cenotaph_2438.jpg) | Dosseman | CC BY-SA 4.0 |
 | `mardin/taseve.jpg` | [Mardin View from Olgunlaşma Enstitüleri to Castle and Zinciriye Medresesi in 2025 8894.jpg](https://commons.wikimedia.org/wiki/File:Mardin_View_from_Olgunla%C5%9Fma_Enstit%C3%BCleri_to_Castle_and_Zinciriye_Medresesi_in_2025_8894.jpg) | Dosseman | CC BY-SA 4.0 |
@@ -262,3 +260,48 @@ French translation by Yolan Chériaux | CC BY-SA 2.0 |
 | `dolmabahce/yaldiz-tavan.jpg` | [2007-03-11 03-17 Istanbul 111 Dolmabahce Palast (2719243980).jpg](https://commons.wikimedia.org/wiki/File:2007-03-11_03-17_Istanbul_111_Dolmabahce_Palast_(2719243980).jpg) | Allie_Caulfield | CC BY 2.0 |
 | `dolmabahce/sufera-avize.jpg` | [Süfera Salonu Dolmabahce.jpg](https://commons.wikimedia.org/wiki/File:S%C3%BCfera_Salonu_Dolmabahce.jpg) | Nérostrateur | CC BY 2.5 |
 | `dolmabahce/aynali-konsol.jpg` | [Dolmabahce Palace 54.jpg](https://commons.wikimedia.org/wiki/File:Dolmabahce_Palace_54.jpg) | Mircea Ostoia | CC BY-SA 2.0 |
+
+## Cumalıkızık
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `cumalikizik/sokak.jpg` | [Cumalıkızık Sokakları.jpg](https://commons.wikimedia.org/wiki/File:Cumal%C4%B1k%C4%B1z%C4%B1k_Sokaklar%C4%B1.jpg) | Hamdigumus | CC0 |
+| `cumalikizik/cami.jpg` | [Turkey-1404 (2215837849).jpg](https://commons.wikimedia.org/wiki/File:Turkey-1404_(2215837849).jpg) | Dennis G. Jarvis | CC BY-SA 2.0 |
+| `cumalikizik/uludag.jpg` | [Cumalıkızık Evleri.jpg](https://commons.wikimedia.org/wiki/File:Cumal%C4%B1k%C4%B1z%C4%B1k_Evleri.jpg) | Hamdigumus | CC0 |
+
+## Trabzon Ayasofya
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `trabzonayasofya/komnenos.jpg` | [Trabzon Hagia Sophia Exterior 4885.jpg](https://commons.wikimedia.org/wiki/File:Trabzon_Hagia_Sophia_Exterior_4885.jpg) | Dosseman | CC BY-SA 4.0 |
+| `trabzonayasofya/kule.jpg` | [Bell Tower of Hagia Sophia, Trabzon.jpg](https://commons.wikimedia.org/wiki/File:Bell_Tower_of_Hagia_Sophia,_Trabzon.jpg) | HanX1242 | CC0 |
+| `trabzonayasofya/fresk.jpg` | [Dome frescoes, Hagia Sophia, Trabzon.JPG](https://commons.wikimedia.org/wiki/File:Dome_frescoes,_Hagia_Sophia,_Trabzon.JPG) | Alaexis | CC BY 3.0 |
+| `trabzonayasofya/donusum.jpg` | [Trabzon Hagia Sophia Interior 4881.jpg](https://commons.wikimedia.org/wiki/File:Trabzon_Hagia_Sophia_Interior_4881.jpg) | Dosseman | CC BY-SA 4.0 |
+| `trabzonayasofya/deniz.jpg` | [Hagia Sophia (Trabzon, Turkey) (28325052902).jpg](https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(Trabzon,_Turkey)_(28325052902).jpg) | Sasha India | CC BY 2.0 |
+
+## Çifte Minareli Medrese
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `ciftemin/medrese.jpg` | [Çifte Minareli Medrese (Erzurum) Exterior front side in 2006 3278 straightened.jpg](https://commons.wikimedia.org/wiki/File:%C3%87ifte_Minareli_Medrese_(Erzurum)_Exterior_front_side_in_2006_3278_straightened.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ciftemin/minare.jpg` | [Çifte Minareli Medrese (Erzurum) Minaret 3194.jpg](https://commons.wikimedia.org/wiki/File:%C3%87ifte_Minareli_Medrese_(Erzurum)_Minaret_3194.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ciftemin/avlu.jpg` | [Çifte Minareli Medrese (Erzurum) Courtyard 021.jpg](https://commons.wikimedia.org/wiki/File:%C3%87ifte_Minareli_Medrese_(Erzurum)_Courtyard_021.jpg) | Dosseman | CC BY-SA 4.0 |
+| `ciftemin/ulu.jpg` | [Erzurum Ulu Camii dış görünüm.jpg](https://commons.wikimedia.org/wiki/File:Erzurum_Ulu_Camii_d%C4%B1%C5%9F_g%C3%B6r%C3%BCn%C3%BCm.jpg) | Eğitmen Mahmut | CC BY-SA 3.0 |
+| `ciftemin/pano.jpg` | [Cifte Minareli Medrese portal Erzurum 2025.jpeg](https://commons.wikimedia.org/wiki/File:Cifte_Minareli_Medrese_portal_Erzurum_2025.jpeg) | Furkan Akkurt | CC BY-SA 4.0 |
+
+## Arslantepe Höyüğü
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `arslantepe/aslan.jpg` | [Orthostat Malatya A-9a 01.jpg](https://commons.wikimedia.org/wiki/File:Orthostat_Malatya_A-9a_01.jpg) | Ingeborg Simon | CC BY-SA 3.0 |
+| `arslantepe/saray.jpg` | [Malatya museum Arslantepe wall paintings 2023.jpg](https://commons.wikimedia.org/wiki/File:Malatya_museum_Arslantepe_wall_paintings_2023.jpg) | Dosseman | CC BY-SA 4.0 |
+| `arslantepe/unesco.jpg` | [Malatya museum ancient swords and daggers 2017.jpg](https://commons.wikimedia.org/wiki/File:Malatya_museum_ancient_swords_and_daggers_2017.jpg) | Dosseman | CC BY-SA 4.0 |
+
+## Bayburt Kalesi
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `bayburt/cini.jpg` | [Bayburt Kalesi... - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Bayburt_Kalesi..._-_panoramio.jpg) | Sinan Şahin | CC BY 3.0 |
+| `bayburt/burc.jpg` | [(26.08.2012) - (BAYBURT - MERKEZ - Halfikale Mahallesi - Bayburt Kalesi) - panoramio (2).jpg](https://commons.wikimedia.org/wiki/File:(26.08.2012)_-_(BAYBURT_-_MERKEZ_-_Halfikale_Mahallesi_-_Bayburt_Kalesi)_-_panoramio_(2).jpg) | Murat Sancak | CC BY 3.0 |
+| `bayburt/ipekyolu.jpg` | [View from Bayburt Castle.jpg](https://commons.wikimedia.org/wiki/File:View_from_Bayburt_Castle.jpg) | Scott Dexter | CC BY-SA 2.0 |
+| `bayburt/coruh.jpg` | [Coruh nehri bayburt 2 2022.jpg](https://commons.wikimedia.org/wiki/File:Coruh_nehri_bayburt_2_2022.jpg) | Özgür Esen (Surdurulebiliryasam) | CC BY-SA 4.0 |

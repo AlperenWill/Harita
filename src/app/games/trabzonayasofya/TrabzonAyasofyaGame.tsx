@@ -5,6 +5,7 @@
  * Komnenosların kilisesi, güney sundurmasındaki Âdem-Havva frizi, apsisteki kartal, çan kulesi, kubbe altındaki freskler,
  * kilise-cami-müze dönüşümü, denize bakan tepe. Yaklaşınca yalnızca "İncele: … E" istemi çıkar; kart E ile açılır. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { SceneFog } from '../shared/SceneFog';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -102,7 +103,7 @@ export default function TrabzonAyasofyaGame({ onExit }: { onExit: () => void }) 
           {!S.card && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · parıltılı ayrıntıya yaklaş, E ile incele<span className="hidden [@media(pointer:fine)]:inline"> · fareyle sürükle: bak · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Trabzon · Karadeniz kıyısı · 13. yüzyıl" title="Kubbenin Altında"
           intro={<>Komnenosların denize bakan kilisesinin bahçesinde dolaş; sundurmaların kabartmalarını, çan kulesini ve kubbenin altındaki freskleri keşfet: <b>7 ayrıntıyı</b> bul ve incele.</>}
           controls={CONTROLS} note="Ölçüler, bahçe düzeni, fresk ve kabartma görüntüleri temsilîdir." cta="Bahçeye gir" ctaIcon={<Footprints size={18} />}

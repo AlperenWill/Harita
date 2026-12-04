@@ -5,6 +5,7 @@
  * 7 ayrıntıyı bulur: kapı ve onarım yazıtı, burçlar, Selçuklu tahkimatı, Çoruh'a bakış, kazı alanı, İpek Yolu, "Çinimaçin" adı.
  * Yaklaşınca yalnızca "İncele: … E" istemi çıkar; kart oyuncu E'ye (dokunmatikte düğmeye) basınca açılır. Kroki (M) bulunanları gösterir.
  */
+import { PHOTOS } from './photos';
 import { SceneFog } from '../shared/SceneFog';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -102,7 +103,7 @@ export default function BayburtGame({ onExit }: { onExit: () => void }) {
           {!S.card && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && <Hint>Joystick ya da WASD ile yürü · parıltılı ayrıntıya yaklaş, E ile incele<span className="hidden [@media(pointer:fine)]:inline"> · fareyle sürükle: bak · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
+        {S.card && <InfoSheet kicker={`${S.card.kicker} · ${S.seen.length}/${SPOTS.length}`} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => speakAgain(S.card!)} />}
         {!S.started && <StartSheet kicker="Bayburt · Çoruh vadisi" title="Burç Burç Bayburt Kalesi"
           intro={<>Şehirden kıvrılan yoldan kale kapısına tırman. Burçları, kitabeleri, kazı alanını ve Çoruh manzarasını keşfet: <b>7 ayrıntıyı</b> bul ve incele.</>}
           controls={CONTROLS} note="Sur çizgisi, burç yerleri ve ölçüler temsilîdir." cta="Kaleye çık" ctaIcon={<Footprints size={18} />}
