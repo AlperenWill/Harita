@@ -5,6 +5,7 @@
  * kuzeyindeki dört deponun kapısı kil mühürle kapalıdır: mühürdeki baskı bir mührün ayna görüntüsüdür ve dönmüş olabilir; altı mühürden
  * doğrusunu seç, kapı açılır. Son depoda kılıçlar. 6 ayrıntı + 4 depo. Kroki (M).
  */
+import { PHOTOS } from './photos';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -108,7 +109,7 @@ export default function ArslantepeGame({ onExit }: { onExit: () => void }) {
           {!S.card && !S.panel && !S.lock && S.near && <InteractPrompt icon={<Search size={18} />} label={`İncele: ${S.near.name}`} onClick={() => inspect(S.near!)} muted={S.seen.includes(S.near.id)} />}
           {!S.card && !S.panel && <Hint>Joystick ya da WASD ile yürü · sarayın koridorunda mühürlü kapılara yaklaş, E ile aç<span className="hidden [@media(pointer:fine)]:inline"> · M: kroki</span></Hint>}
         </>)}
-        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
+        {S.card && <InfoSheet kicker={S.card.kicker} title={S.card.name} photo={PHOTOS[S.card.id]} text={S.card.text} source={S.card.source} onClose={close} onListen={() => { audio.hush(); audio.speak(`${S.card!.name}. ${S.card!.text}`); }} />}
         {!S.started && <StartSheet kicker="Malatya · Arslantepe · UNESCO 2021" title="Mühür ve Kapı"
           intro={<>Aslanlı kapıdan höyüğe çık, 5.000 yılı aşkın kerpiç saraya gir. Depoların kapıları <b>kil mühürle</b> kapalı: baskıdaki deseni masadaki <b>altı mühürle</b> karşılaştır, doğrusunu bul. Son depoda dünyanın bilinen en eski kılıçları seni bekliyor.</>}
           controls={CONTROLS} note="Oda düzeni, kapı ve mühür desenleri, koruma çatısı ve heykellerin biçimi temsilîdir." cta="Höyüğe çık" ctaIcon={<Footprints size={18} />}
