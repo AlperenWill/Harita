@@ -1,6 +1,6 @@
 # Bilgi kartı fotoğrafları — kaynaklar ve lisanslar
 
-Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp yeniden kaydedildi (içerikleri değiştirilmedi). Her fotoğrafın yazarı ve lisansı oyundaki bilgi kartında da gösterilir. CC BY-SA lisanslı fotoğrafların küçültülmüş kopyaları aynı lisansla paylaşılır.
+Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp yeniden kaydedildi (içerikleri değiştirilmedi). Her fotoğrafın yazarı ve lisansı kartta da gösterilir. CC BY-SA lisanslı fotoğrafların küçültülmüş kopyaları aynı lisansla paylaşılır.
 
 ## Ayasofya
 
@@ -305,3 +305,13 @@ Fotoğraflar Wikimedia Commons'tan alındı, 800 px genişliğe küçültülüp 
 | `bayburt/burc.jpg` | [(26.08.2012) - (BAYBURT - MERKEZ - Halfikale Mahallesi - Bayburt Kalesi) - panoramio (2).jpg](https://commons.wikimedia.org/wiki/File:(26.08.2012)_-_(BAYBURT_-_MERKEZ_-_Halfikale_Mahallesi_-_Bayburt_Kalesi)_-_panoramio_(2).jpg) | Murat Sancak | CC BY 3.0 |
 | `bayburt/ipekyolu.jpg` | [View from Bayburt Castle.jpg](https://commons.wikimedia.org/wiki/File:View_from_Bayburt_Castle.jpg) | Scott Dexter | CC BY-SA 2.0 |
 | `bayburt/coruh.jpg` | [Coruh nehri bayburt 2 2022.jpg](https://commons.wikimedia.org/wiki/File:Coruh_nehri_bayburt_2_2022.jpg) | Özgür Esen (Surdurulebiliryasam) | CC BY-SA 4.0 |
+
+## Anıtkabir
+
+| Dosya | Commons dosyası | Yazar | Lisans |
+|---|---|---|---|
+| `anitkabir/mozole.jpg` | [Ataturk's Mausoleum (6225341313).jpg](https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg) | William Neuheisel from DC, US | CC BY 2.0 |
+| `anitkabir/aslanli-yol.jpg` | [Anıtkabir, Ankara, Turquía, 2024-10-03, DD 28.jpg](https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_28.jpg) | Diego Delso | CC BY-SA 4.0 |
+| `anitkabir/toren-meydani.jpg` | [Ankara Anıtkabir Ceremonial square in 2004 05.jpg](https://commons.wikimedia.org/wiki/File:Ankara_An%C4%B1tkabir_Ceremonial_square_in_2004_05.jpg) | Dosseman | CC BY-SA 4.0 |
+| `anitkabir/kuleler.jpg` | [Ankara Anıtkabir Freedom Tower to left Independence Tower to right in 2017 04.jpg](https://commons.wikimedia.org/wiki/File:Ankara_An%C4%B1tkabir_Freedom_Tower_to_left_Independence_Tower_to_right_in_2017_04.jpg) | Dosseman | CC BY-SA 4.0 |
+| `anitkabir/bayrak.jpg` | [Flagpole - Anıtkabir, Çankaya, Ankara, Turkey - October 3, 2025.jpg](https://commons.wikimedia.org/wiki/File:Flagpole_-_An%C4%B1tkabir,_%C3%87ankaya,_Ankara,_Turkey_-_October_3,_2025.jpg) | Giorgio Galeotti | CC BY-SA 4.0 |

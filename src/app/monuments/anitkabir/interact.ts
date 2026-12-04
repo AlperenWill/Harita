@@ -12,5 +12,5 @@ export function interact() {
   const door = DOORS.find((d) => 'door:' + d.id === p.id);
   if (door) { s.teleportTo(door.to.x, door.to.z, door.to.yaw, door.to.level); s.set({ prompt: null }); return; }
   const ex = EXHIBITS.find((e) => 'ex:' + e.id === p.id);
-  if (ex) s.set({ exhibit: { kicker: ex.kicker, title: ex.title, text: ex.text, source: ex.source } });
+  if (ex) s.set({ exhibit: { id: ex.id, kicker: ex.kicker, title: ex.title, text: ex.text, source: ex.source } });
 }

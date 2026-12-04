@@ -23,7 +23,7 @@ interface MonumentState {
   level: Level;
   /** Yakındaki kapı ya da incelenebilir nokta (E) ve açık bilgi kartı */
   prompt: { id: string; label: string } | null;
-  exhibit: { kicker: string; title: string; text: string; source?: { title: string; url: string } } | null;
+  exhibit: { id?: string; kicker: string; title: string; text: string; source?: { title: string; url: string } } | null;
   set: (p: Partial<MonumentState>) => void;
   setActiveMonument: (id: string | null) => void;
   selectPoint: (id: string | null) => void;

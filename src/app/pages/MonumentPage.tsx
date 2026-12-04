@@ -1,4 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
+import { PHOTOS as ANIT_PHOTOS } from '../monuments/anitkabir/photos';
+import { PhotoFigure } from '../games/shared/hud/Hud';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Controls as HudControls, GameMenu, HudTheme, Objective, TopRow } from '../games/shared/hud/Hud';
 import { autoTier, useSettings } from '../games/shared/hud/settings';
@@ -139,6 +141,7 @@ function ExhibitCard() {
       <button onClick={() => useMonumentStore.getState().set({ exhibit: null })} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-xl text-ink-muted hover:bg-slate-100" aria-label="Kartı kapat"><X size={18} /></button>
       <p className="pr-10 text-xs font-semibold uppercase tracking-wide text-brand">{ex.kicker}</p>
       <h2 className="mt-1 pr-10 text-xl font-bold">{ex.title}</h2>
+      {ex.id && ANIT_PHOTOS[ex.id] && <PhotoFigure photo={ANIT_PHOTOS[ex.id]!} />}
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">{ex.text}</p>
       {ex.source && <a href={ex.source.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs text-ink-muted underline underline-offset-2">{ex.source.title} <ExternalLink size={12} /></a>}
     </aside>
@@ -154,6 +157,7 @@ function InfoPanel({ data }: { data: MonumentData }) {
       <button onClick={() => useMonumentStore.getState().selectPoint(null)} className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-xl text-ink-muted hover:bg-slate-100" aria-label="Bilgi kartını kapat"><X size={18} /></button>
       <p className="pr-10 text-xs font-semibold uppercase tracking-wide text-brand">{p.short}</p>
       <h2 className="mt-1 pr-10 text-xl font-bold">{p.name}</h2>
+      {ANIT_PHOTOS[p.id] && <PhotoFigure photo={ANIT_PHOTOS[p.id]!} />}
       <p className="mt-3 text-sm leading-relaxed text-ink-muted">{p.body}</p>
       {p.didYouKnow && <p className="mt-3 flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900"><Lightbulb size={18} className="shrink-0" /> {p.didYouKnow}</p>}
     </aside>
